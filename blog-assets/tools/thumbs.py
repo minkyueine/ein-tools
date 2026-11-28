@@ -248,6 +248,24 @@ def scene_svg(name, p, t):
         return (bubble(560, 110, 520, 160, '?!  It\'s a thing…', '#fff', 'left', 60, rot=-3)
                 + person(150, 140, 360, skin=SKIN[2], style='short', hair='#2A1A10', shirt=acc, face='think', hand='chin')
                 + icon('bulb', 900, 330, 170, '#FFE04A'))
+    if name == 'selfintro':
+        tag = ('<svg x="590" y="150" width="500" height="340" viewBox="0 0 500 340" overflow="visible"><g transform="rotate(4 250 170)">'
+               '<rect x="14" y="16" width="480" height="320" rx="34" fill="#16161D"/>'
+               '<rect x="0" y="0" width="480" height="320" rx="34" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               f'<path d="M0 124 V34 a34 34 0 0 1 34 -34 H446 a34 34 0 0 1 34 34 V124Z" fill="{deep}" stroke="#16161D" stroke-width="6"/>'
+               '<text x="240" y="64" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="58" fill="#fff">HELLO</text>'
+               '<text x="240" y="104" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="28" fill="#fff">my name is</text>'
+               '<text x="240" y="246" text-anchor="middle" font-family="Jua, Pretendard" font-weight="900" font-size="104" fill="#16161D">Jisu</text>'
+               '</g></svg>')
+        return (tag + person(130, 150, 370, skin=SKIN[1], style='curly', hair='#3B2416', shirt=acc, face='smile', hand='wave', glasses=True)
+                + sparkles([(520, 110, 54), (1090, 520, 44)], '#fff'))
+    if name == 'diary':
+        moon = ('<svg x="830" y="80" width="170" height="170" viewBox="0 0 100 100">'
+                '<path d="M62 6 A46 46 0 1 0 94 62 A36 36 0 0 1 62 6Z" fill="#FFE04A" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></svg>')
+        return (notebook(110, 100, 640, 420, [('Dear diary,', 0), ('I had ramen today.', 300), ('It was so good!', 0)], '#FFE04A')
+                + moon + icon('pen', 700, 360, 170, acc)
+                + person(880, 320, 250, skin=SKIN[0], style='bun', hair='#5A2E12', shirt='#FF5B4F', face='wink')
+                + sparkles([(1030, 110, 44), (790, 250, 36)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃

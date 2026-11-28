@@ -1,0 +1,76 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "selfintro",
+    "palette": "cobalt",
+    "kicker": "화상영어 첫 수업",
+    "title": ["영어 자기소개", "첫 수업 3단계"],
+    "hook": "Please call me Jisu."
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "첫 수업 자기소개는 이 3단계로",
+     "rows": [
+      {"label": "이름과 하는 일", "main": "I'm ___. I work as ___.", "example": "I'm Jisu. I work as a nurse.", "note": "저는 지수예요. 간호사로 일해요."},
+      {"label": "영어를 배우는 이유", "main": "I'm learning English because ___.", "example": "I'm learning English because I travel a lot.", "note": "여행을 자주 다녀서 영어를 배워요."},
+      {"label": "수업에서 바라는 것", "main": "In this class, I'd like to ___.", "example": "In this class, I'd like to speak more.", "note": "이 수업에서는 말을 더 많이 하고 싶어요."}
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "첫 수업에서는 이렇게 이어져요",
+     "turns": [
+      {"who": "teacher", "lines": ["Nice to meet you!", "Can you tell me about yourself?"], "ko": "만나서 반가워요. 자기소개 해 줄래요?"},
+      {"who": "student", "mood": "smile", "lines": ["I'm Jisu. I work as a nurse.", "I'm learning English because I travel a lot."], "ko": "저는 지수예요. 간호사고, 여행을 자주 다녀서 영어를 배워요."},
+      {"who": "student", "mood": "smile", "lines": ["In this class, I'd like to speak more.", "Please correct my mistakes."], "ko": "말을 더 많이 하고 싶어요. 틀린 곳은 고쳐 주세요."}
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "diary",
+    "palette": "lilac",
+    "kicker": "혼자 하는 영어 쓰기",
+    "title": ["영어 일기 쓰기", "하루 세 줄 3단계"],
+    "hook": "Just three lines!"
+   },
+   "body": [
+    {
+     "type": "note",
+     "file": "p2_body1.png",
+     "title": "세 줄 일기는 이렇게 써요",
+     "steps": [
+      {"label": "오늘 한 일 한 줄 (과거형)", "lines": ["I [[had]] ramen with my sister."]},
+      {"label": "느낌 한 줄 (It was ___.)", "lines": ["[[It was]] spicy but really good."]},
+      {"label": "내일 할 일 한 줄 (I'm going to ___.)", "lines": ["[[I'm going to]] clean my room tomorrow."]}
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "막힐 때 꺼내 쓰는 문장 틀",
+     "headers": ["쓰고 싶은 말", "문장 틀"],
+     "rows": [
+      ["어디에 갔다", "I went to ___."],
+      ["무엇을 먹었다", "I had ___ for lunch."],
+      ["누구를 만났다", "I met ___ after work."],
+      ["기분이 어땠다", "It was ___. / I felt ___."],
+      ["내일 무엇을 할 거다", "I'm going to ___ tomorrow."]
+     ],
+     "footnote": "빈칸만 바꿔 쓰면 돼요. 모르는 단어는 한국어로 적어 두고 나중에 찾아봐요."
+    }
+   ]
+  }
+ ]
+}
