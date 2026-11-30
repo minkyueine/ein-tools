@@ -266,6 +266,16 @@ def scene_svg(name, p, t):
                 + moon + icon('pen', 700, 360, 170, acc)
                 + person(880, 320, 250, skin=SKIN[0], style='bun', hair='#5A2E12', shirt='#FF5B4F', face='wink')
                 + sparkles([(1030, 110, 44), (790, 250, 36)], '#fff'))
+    if name == 'selftalk':
+        mug = ('<svg x="620" y="330" width="230" height="230" viewBox="0 0 100 100">'
+               '<path d="M30 14 q6 8 0 14 M46 10 q6 8 0 14 M62 14 q6 8 0 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+               '<path d="M74 44 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke="#16161D" stroke-width="6"/>'
+               f'<path d="M16 36 H76 V78 a12 12 0 0 1 -12 12 H28 a12 12 0 0 1 -12 -12Z" fill="{deep}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></svg>')
+        # bubble()은 HTML div라 SVG 안에서 뒤에 오는 요소를 밀어낸다. 항상 맨 마지막에 둔다.
+        return (person(110, 170, 400, skin=SKIN[2], style='bob', hair='#2A1A10', shirt='#2D5BFF', face='talk', hand='wave')
+                + mug + clock(880, 330, 210, 8, 0)
+                + sparkles([(1080, 90, 44), (520, 560, 40)], '#fff')
+                + bubble(560, 130, 540, 124, 'Okay, what\'s next?', '#fff', 'left', 54, rot=-3))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
@@ -346,7 +356,7 @@ def layout_call(t, p, cat):
            '<div class="abs" style="left:110px;top:200px;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:26px">Me</div>'
            '<div class="abs" style="left:626px;top:200px;padding:6px 16px;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:26px">Teacher</div>')
     b = pp.get('bubble')
-    bub = bubble(300, 90, 620, 110, b, '#fff', 'left', 44, weight=800, rot=-2) if b else ''
+    bub = bubble(380, 84, 620, 110, b, '#fff', 'left', 44, weight=800, rot=-2) if b else ''
     t2 = dict(t); t2.pop('hook', None)
     return page(chrome(cat, p) + win + bub + title_panel(t2, p), p)
 

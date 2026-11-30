@@ -1,0 +1,157 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "call",
+    "palette": "tangerine",
+    "kicker": "화상영어 사진 묘사",
+    "title": [
+     "사진 한 장 묘사",
+     "위치부터 3단계"
+    ],
+    "people": {
+     "student": "talk",
+     "bubble": "On the left, there's a dog."
+    }
+   },
+   "body": [
+    {
+     "type": "table",
+     "file": "p1_body1.png",
+     "title": "사진 묘사는 위치 표현으로 시작해요",
+     "headers": [
+      "사진 속 위치",
+      "이렇게 시작해요"
+     ],
+     "rows": [
+      [
+       "왼쪽에",
+       "On the left, there's ___."
+      ],
+      [
+       "오른쪽에",
+       "On the right, there's ___."
+      ],
+      [
+       "가운데에",
+       "In the middle, I can see ___."
+      ],
+      [
+       "앞쪽에",
+       "In the front, there's ___."
+      ],
+      [
+       "뒤쪽에",
+       "In the background, ___."
+      ]
+     ],
+     "footnote": "위치 표현 뒤에 there's나 I can see를 붙이면 바로 문장이 돼요."
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Can you describe this picture?"
+       ],
+       "ko": "이 사진을 설명해 줄래요?"
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "This is a picture of a park.",
+        "On the left, there's a man walking his dog."
+       ],
+       "ko": "공원 사진이에요. 왼쪽에는 개를 산책시키는 남자가 있어요."
+      },
+      {
+       "who": "student",
+       "mood": "think",
+       "lines": [
+        "It looks like a relaxing weekend."
+       ],
+       "ko": "여유로운 주말 같아요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "selftalk",
+    "palette": "lemon",
+    "kicker": "혼자 하는 영어 말하기",
+    "title": [
+     "영어 혼잣말 연습",
+     "하루 3번 루틴"
+    ],
+    "hook": "I'm making coffee."
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "하루 세 번 이렇게 말해요",
+     "rows": [
+      {
+       "label": "아침: 지금 하는 행동",
+       "main": "I'm ___ing now.",
+       "example": "I'm making coffee now.",
+       "note": "지금 커피를 내리고 있어요."
+      },
+      {
+       "label": "이동 중: 오늘 할 일",
+       "main": "I need to ___.",
+       "example": "I need to call my mom after lunch.",
+       "note": "점심 먹고 엄마한테 전화해야 해요."
+      },
+      {
+       "label": "저녁: 오늘 있었던 일 (과거형)",
+       "main": "Today, I ___.",
+       "example": "Today, I had a long meeting.",
+       "note": "오늘 회의가 길었어요."
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "file": "p2_body2.png",
+     "title": "막힌 단어는 이렇게 모아요",
+     "steps": [
+      {
+       "label": "말하다 막힌 곳은 한국어로 적기",
+       "lines": [
+        "I'm [[설거지]] now.",
+        "I need to [[택배 반품]] today."
+       ]
+      },
+      {
+       "label": "나중에 찾아서 영어로 바꾸기",
+       "lines": [
+        "I'm [[doing the dishes]] now.",
+        "I need to [[return a package]] today."
+       ]
+      },
+      {
+       "label": "다음 날 같은 상황에서 다시 말하기",
+       "big": false,
+       "lines": [
+        "찾은 표현을 넣어 소리 내어 한 번 더 말해요",
+        "일주일 모이면 수업에서 선생님께 확인받아요"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
