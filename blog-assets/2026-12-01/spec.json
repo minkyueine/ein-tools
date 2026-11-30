@@ -1,0 +1,167 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "summary",
+    "palette": "forest",
+    "kicker": "화상영어 리딩 수업",
+    "title": [
+     "영어 요약 말하기",
+     "읽은 글 3단계"
+    ],
+    "hook": "Let me sum up!"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "읽은 글은 이 3단계로 요약해요",
+     "rows": [
+      {
+       "label": "1단계: 주제 한 문장",
+       "main": "This article is about ___.",
+       "example": "This article is about working from home.",
+       "note": "이 글은 재택근무에 관한 내용이에요."
+      },
+      {
+       "label": "2단계: 핵심 두 가지",
+       "main": "First, ___. Also, ___.",
+       "example": "First, people save time. Also, they feel lonely.",
+       "note": "시간을 아끼지만, 외로움도 느낀대요."
+      },
+      {
+       "label": "3단계: 내 생각 한마디",
+       "main": "I think ___.",
+       "example": "I think two days a week is enough.",
+       "note": "저는 주 2일이면 충분하다고 생각해요."
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Can you summarize the article?"
+       ],
+       "ko": "글을 요약해 줄래요?"
+      },
+      {
+       "who": "student",
+       "mood": "think",
+       "lines": [
+        "This article is about working from home.",
+        "First, people save time on commuting."
+       ],
+       "ko": "재택근무에 관한 글이에요. 먼저, 통근 시간을 아낄 수 있대요."
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Also, some people feel lonely.",
+        "I think two days a week is enough."
+       ],
+       "ko": "외로움을 느끼는 사람도 있대요. 저는 주 2일이면 충분한 것 같아요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus",
+    "palette": "pink",
+    "kicker": "헷갈리는 영어 표현",
+    "title": [
+     "make와 do 차이",
+     "구분하는 3가지 기준"
+    ],
+    "face": "wink",
+    "words": [
+     {
+      "w": "make",
+      "ko": "만들어 내다",
+      "icon": "make"
+     },
+     {
+      "w": "do",
+      "ko": "해내다",
+      "icon": "do"
+     }
+    ]
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "make와 do, 이렇게 나눠요",
+     "rows": [
+      {
+       "label": "do: 일·활동을 할 때",
+       "main": "do + 일 / 활동",
+       "example": "I did my homework after dinner.",
+       "note": "저녁 먹고 숙제를 했어요. (하는 행동)"
+      },
+      {
+       "label": "make: 없던 것이 생길 때",
+       "main": "make + 결과물",
+       "example": "I made a sandwich for lunch.",
+       "note": "점심으로 샌드위치를 만들었어요. (결과물)"
+      },
+      {
+       "label": "짝꿍 표현은 문장째로",
+       "main": "make a mistake / do my best",
+       "example": "I made a mistake, but I did my best.",
+       "note": "실수했지만 최선을 다했어요."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "자주 쓰는 짝꿍 표현",
+     "headers": [
+      "이런 일은",
+      "이렇게 말해요"
+     ],
+     "rows": [
+      [
+       "실수하다",
+       "make a mistake"
+      ],
+      [
+       "계획을 세우다",
+       "make a plan"
+      ],
+      [
+       "결정하다",
+       "make a decision"
+      ],
+      [
+       "설거지하다",
+       "do the dishes"
+      ],
+      [
+       "빨래하다",
+       "do the laundry"
+      ],
+      [
+       "최선을 다하다",
+       "do my best"
+      ]
+     ],
+     "footnote": "자주 쓰는 표현을 골랐어요. 소리 내어 문장째로 익혀 두면 편해요."
+    }
+   ]
+  }
+ ]
+}

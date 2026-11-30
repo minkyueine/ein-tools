@@ -152,6 +152,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'speak': f'<path d="M10 20 H90 V66 H44 L24 86 V66 H10Z" fill="{bg}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/><circle cx="32" cy="43" r="6" fill="{col}"/><circle cx="50" cy="43" r="6" fill="{col}"/><circle cx="68" cy="43" r="6" fill="{col}"/>',
         'ear':   f'<path d="M30 40 C30 10 80 10 78 44 C76 64 58 64 58 82 C58 94 40 96 36 84" fill="{bg}" stroke="#16161D" stroke-width="7" stroke-linecap="round"/><path d="M46 42 C46 30 64 30 62 44" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>',
         'pen':   f'<path d="M20 80 L70 30 L84 44 L34 94 L14 98Z" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>',
+        'make':  f'<path d="M50 6 q8 10 0 18 q-8 -8 0 -18Z" fill="#FF9A3D" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/><rect x="46" y="24" width="8" height="20" rx="3" fill="{bg}" stroke="#16161D" stroke-width="5"/><rect x="12" y="44" width="76" height="46" rx="10" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M12 62 q10 12 19 0 q10 12 19 0 q10 12 19 0 q10 12 19 0" fill="none" stroke="{bg}" stroke-width="6" stroke-linecap="round"/>',
+        'do':    f'<rect x="16" y="14" width="68" height="80" rx="10" fill="{bg}" stroke="#16161D" stroke-width="6"/><rect x="34" y="6" width="32" height="18" rx="7" fill="{col}" stroke="#16161D" stroke-width="5"/><path d="M30 44 l7 7 l12 -14 M30 70 l7 7 l12 -14" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 46 H72 M58 72 H72" stroke="#16161D" stroke-width="6" stroke-linecap="round"/>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -275,6 +277,28 @@ def scene_svg(name, p, t):
                 + mug + clock(880, 330, 210, 8, 0)
                 + sparkles([(1080, 90, 44), (520, 560, 40)], '#fff')
                 + bubble(560, 130, 540, 124, 'Okay, what\'s next?', '#fff', 'left', 54, rot=-3))
+    if name == 'summary':
+        # 긴 글(왼쪽) → 세 줄 요약(오른쪽)
+        lines = ''.join(f'<rect x="34" y="{150+i*34}" width="{w}" height="14" rx="7" fill="#C9CED8"/>' for i, w in enumerate([300, 280, 310, 250, 300, 270, 310, 180]))
+        art = ('<svg x="80" y="170" width="400" height="470" viewBox="0 0 400 470" overflow="visible"><g transform="rotate(-4 200 235)">'
+               '<rect x="14" y="16" width="380" height="440" rx="24" fill="#16161D"/>'
+               '<rect x="0" y="0" width="380" height="440" rx="24" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               '<text x="34" y="70" font-family="Pretendard" font-weight="900" font-size="50" fill="#16161D">ARTICLE</text>'
+               '<path d="M34 92 H346" stroke="#16161D" stroke-width="6"/>'
+               f'<rect x="34" y="108" width="200" height="22" rx="8" fill="{deep}"/>'
+               + lines + '</g></svg>')
+        arrow = (f'<svg x="490" y="330" width="150" height="110" viewBox="0 0 150 110"><path d="M8 40 H86 V12 L142 55 L86 98 V70 H8Z" fill="{acc}" stroke="#16161D" stroke-width="7" stroke-linejoin="round"/></svg>')
+        note = ('<svg x="650" y="150" width="380" height="290" viewBox="0 0 380 290" overflow="visible"><g transform="rotate(3 190 145)">'
+                '<rect x="12" y="14" width="360" height="270" rx="24" fill="#16161D"/>'
+                '<rect x="0" y="0" width="360" height="270" rx="24" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                + ''.join(f'<circle cx="52" cy="{62+i*76}" r="26" fill="{acc}" stroke="#16161D" stroke-width="5"/>'
+                          f'<text x="52" y="{75+i*76}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="36" fill="#16161D">{i+1}</text>'
+                          f'<text x="96" y="{75+i*76}" font-family="Pretendard" font-weight="800" font-size="36" fill="#16161D">{tx}</text>'
+                          for i, tx in enumerate(["It&#39;s about…", "First… Also…", "I think…"]))
+                + '</g></svg>')
+        return (art + arrow + note
+                + person(950, 410, 200, skin=SKIN[0], style='long', hair='#5A2E12', shirt='#FFE04A', face='smile', glasses=True)
+                + sparkles([(560, 200, 50), (1090, 110, 44)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
