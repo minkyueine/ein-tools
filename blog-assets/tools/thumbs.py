@@ -15,7 +15,7 @@ thumbnail 필드
   people  : call 레이아웃의 학생 표정·말풍선 {"student":"wow","bubble":"Could you say that again?"}
 category(knowhow/tip)는 왼쪽 위 배지로만 구분하고, 배경색은 palette로 매번 바꾼다.
 """
-import json, os, sys, html as H
+import json, os, re, sys, html as H
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = 'file://' + os.path.join(HERE, 'fonts')
@@ -271,7 +271,6 @@ def scene_svg(name, p, t):
                '<path d="M30 14 q6 8 0 14 M46 10 q6 8 0 14 M62 14 q6 8 0 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
                '<path d="M74 44 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke="#16161D" stroke-width="6"/>'
                f'<path d="M16 36 H76 V78 a12 12 0 0 1 -12 12 H28 a12 12 0 0 1 -12 -12Z" fill="{deep}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></svg>')
-        # bubble()은 HTML div라 SVG 안에서 뒤에 오는 요소를 밀어낸다. 항상 맨 마지막에 둔다.
         return (person(110, 170, 400, skin=SKIN[2], style='bob', hair='#2A1A10', shirt='#2D5BFF', face='talk', hand='wave')
                 + mug + clock(880, 330, 210, 8, 0)
                 + sparkles([(1080, 90, 44), (520, 560, 40)], '#fff')
@@ -325,9 +324,15 @@ def title_panel(t, p, top=740):
                       tail='right', size=40, weight=800, rot=-3)
     return out
 
+BUBBLE_RE = re.compile(r'<div class="fit".*?</div></div>', re.S)
+
 def layout_scene(t, p, cat):
-    return page(f'<svg class="abs" style="left:0;top:0" width="1200" height="760" overflow="visible">{scene_svg(t["scene"], p, t)}</svg>'
-                + chrome(cat, p) + title_panel(t, p), p)
+    # bubble()은 HTML div라 SVG 안에 두면 뒤에 오는 그림을 밀어낸다(좌표 무시).
+    # 장면에서 말풍선만 빼서 SVG 위에 따로 얹는다. 좌표계는 페이지와 같다.
+    sc = scene_svg(t["scene"], p, t)
+    bubbles = ''.join(BUBBLE_RE.findall(sc)); sc = BUBBLE_RE.sub('', sc)
+    return page(f'<svg class="abs" style="left:0;top:0" width="1200" height="760" overflow="visible">{sc}</svg>'
+                + bubbles + chrome(cat, p) + title_panel(t, p), p)
 
 def layout_versus(t, p, cat):
     words = t['words']; n = len(words); gap = 28; w = (1200 - 2 * 64 - gap * (n - 1)) / n
