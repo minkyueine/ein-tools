@@ -1,0 +1,155 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "hotel",
+    "palette": "night",
+    "kicker": "화상영어 롤플레이",
+    "title": [
+     "호텔 체크인 영어",
+     "프런트에서 3단계"
+    ],
+    "hook": "I have a reservation."
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "호텔 체크인은 이 3단계로 말해요",
+     "rows": [
+      {
+       "label": "1단계: 예약 알리기",
+       "main": "I have a reservation under ___.",
+       "example": "I have a reservation under Kim.",
+       "note": "김이라는 이름으로 예약했어요."
+      },
+      {
+       "label": "2단계: 질문에 답하기",
+       "main": "Sure, here you are. / Yes, that's right.",
+       "example": "Two nights, that's right.",
+       "note": "네, 2박 맞아요."
+      },
+      {
+       "label": "3단계: 궁금한 것 묻기",
+       "main": "What time is ___?",
+       "example": "What time is breakfast?",
+       "note": "조식은 몇 시예요?"
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Good evening. How can I help you?"
+       ],
+       "ko": "안녕하세요. 무엇을 도와드릴까요?"
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Hi, I'd like to check in.",
+        "I have a reservation under Kim."
+       ],
+       "ko": "체크인하려고요. 김이라는 이름으로 예약했어요."
+      },
+      {
+       "who": "teacher",
+       "lines": [
+        "May I see your passport, please?"
+       ],
+       "ko": "여권을 보여 주시겠어요?"
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Sure, here you are.",
+        "What time is breakfast?"
+       ],
+       "ko": "네, 여기요. 조식은 몇 시예요?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "linking",
+    "palette": "mint",
+    "kicker": "혼자 하는 영어 듣기",
+    "title": [
+     "영어 연음 듣기",
+     "붙는 소리 3가지"
+    ],
+    "hook": "Did you catch it?"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "소리가 붙는 자리는 이 3가지예요",
+     "rows": [
+      {
+       "label": "자음 + 모음",
+       "main": "앞 단어 끝소리가 뒤로 넘어가요",
+       "example": "pick it up / an apple",
+       "note": "끊지 않고 한 덩어리처럼 들려요."
+      },
+      {
+       "label": "같은 소리 + 같은 소리",
+       "main": "한 번만 길게 내는 것처럼 들려요",
+       "example": "bus stop / good day",
+       "note": "같거나 비슷한 소리가 만나는 자리예요."
+      },
+      {
+       "label": "t, d + you",
+       "main": "소리가 섞여 다르게 들리기도 해요",
+       "example": "Nice to meet you. / Did you eat?",
+       "note": "말하는 사람과 속도에 따라 달라요."
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "file": "p2_body2.png",
+     "title": "스크립트에 이렇게 표시해요",
+     "steps": [
+      {
+       "label": "자음 + 모음: 이어서 읽기",
+       "lines": [
+        "Can I [[pick it up]]?",
+        "It's [[an apple]]."
+       ]
+      },
+      {
+       "label": "같은 소리: 한 번만 길게",
+       "lines": [
+        "Get off at the [[bus stop]].",
+        "Have a [[good day]]."
+       ]
+      },
+      {
+       "label": "t, d + you: 섞이는 소리",
+       "lines": [
+        "Nice to [[meet you]].",
+        "[[Did you]] eat yet?"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

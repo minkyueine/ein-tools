@@ -299,6 +299,53 @@ def scene_svg(name, p, t):
         return (art + arrow + note
                 + person(950, 410, 200, skin=SKIN[0], style='long', hair='#5A2E12', shirt='#FFE04A', face='smile', glasses=True)
                 + sparkles([(560, 200, 50), (1090, 110, 44)], '#fff'))
+    if name == 'hotel':
+        # 호텔 프런트: 간판, 데스크와 벨, 카드키, 여행 가방
+        sign = ('<svg x="440" y="64" width="330" height="120" viewBox="0 0 330 120" overflow="visible">'
+                '<rect x="10" y="12" width="320" height="100" rx="22" fill="#16161D"/>'
+                f'<rect x="0" y="0" width="320" height="100" rx="22" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                '<text x="160" y="70" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="60" fill="#16161D">CHECK-IN</text></svg>')
+        desk = ('<svg x="60" y="470" width="760" height="250" viewBox="0 0 760 250" overflow="visible">'
+                '<rect x="0" y="0" width="760" height="46" rx="16" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                '<rect x="26" y="46" width="708" height="204" fill="#C98E5A" stroke="#16161D" stroke-width="6"/>'
+                '<path d="M150 46 V250 M380 46 V250 M610 46 V250" stroke="#16161D" stroke-width="5" opacity=".35"/>'
+                # 벨
+                '<path d="M560 -6 a56 56 0 0 1 112 0Z" fill="#FFE04A" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<rect x="546" y="-8" width="140" height="14" rx="7" fill="#16161D"/>'
+                '<rect x="608" y="-78" width="16" height="18" rx="6" fill="#16161D"/>'
+                '<path d="M700 -70 l22 -16 M712 -40 l28 -4 M532 -70 l-22 -16" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
+                '</svg>')
+        key = ('<svg x="800" y="110" width="300" height="200" viewBox="0 0 300 200" overflow="visible"><g transform="rotate(8 150 100)">'
+               '<rect x="12" y="14" width="280" height="176" rx="24" fill="#16161D"/>'
+               '<rect x="0" y="0" width="280" height="176" rx="24" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               f'<rect x="0" y="0" width="280" height="56" rx="24" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+               '<text x="24" y="40" font-family="Pretendard" font-weight="900" font-size="30" fill="#16161D">ROOM KEY</text>'
+               '<text x="24" y="140" font-family="Pretendard" font-weight="900" font-size="84" fill="#16161D">705</text>'
+               '<rect x="206" y="84" width="50" height="62" rx="8" fill="#C9CED8" stroke="#16161D" stroke-width="5"/></g></svg>')
+        bag = ('<svg x="880" y="400" width="230" height="320" viewBox="0 0 230 320" overflow="visible">'
+               '<path d="M76 70 V16 H154 V70" fill="none" stroke="#16161D" stroke-width="12" stroke-linejoin="round"/>'
+               '<rect x="20" y="70" width="190" height="220" rx="28" fill="#FF5B4F" stroke="#16161D" stroke-width="6"/>'
+               '<path d="M70 70 V290 M160 70 V290" stroke="#16161D" stroke-width="6"/>'
+               '<rect x="88" y="150" width="54" height="40" rx="8" fill="#fff" stroke="#16161D" stroke-width="5"/>'
+               '<circle cx="62" cy="304" r="16" fill="#16161D"/><circle cx="168" cy="304" r="16" fill="#16161D"/></svg>')
+        return (sign + person(250, 200, 300, skin=SKIN[3], style='short', hair='#16110C', shirt='#FF8DB8', face='smile', hand='wave')
+                + desk + key + bag + sparkles([(330, 110, 50), (1110, 330, 40), (80, 250, 40)], '#fff'))
+    if name == 'linking':
+        # 단어 타일 세 개가 고리로 이어져 한 덩어리로 들리는 모습
+        def tile(x, w, word, fill):
+            return (f'<rect x="{x+10}" y="22" width="{w}" height="170" rx="30" fill="#16161D"/>'
+                    f'<rect x="{x}" y="10" width="{w}" height="170" rx="30" fill="{fill}" stroke="#16161D" stroke-width="6"/>'
+                    f'<text x="{x+w/2}" y="128" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="104" fill="#16161D">{word}</text>')
+        def link(x):
+            return (f'<path d="M{x-70} 196 Q{x} 300 {x+70} 196" fill="none" stroke="#16161D" stroke-width="20" stroke-linecap="round"/>'
+                    f'<path d="M{x-70} 196 Q{x} 300 {x+70} 196" fill="none" stroke="#FF5B4F" stroke-width="10" stroke-linecap="round"/>')
+        tiles = ('<svg x="90" y="200" width="800" height="330" viewBox="0 0 800 330" overflow="visible"><g transform="rotate(-3 400 150)">'
+                 + link(300) + link(520)
+                 + tile(0, 300, 'pick', '#fff') + tile(320, 180, 'it', '#FFE04A') + tile(520, 220, 'up', '#fff')
+                 + '</g></svg>')
+        return (tiles + headphones(900, 60, 230, acc)
+                + person(880, 330, 260, skin=SKIN[1], style='spiky', hair='#5A2E12', shirt='#FF9A3D', face='wow')
+                + sparkles([(100, 120, 50), (820, 120, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
