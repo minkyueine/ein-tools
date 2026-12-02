@@ -1,0 +1,73 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "filler",
+    "palette": "tomato",
+    "kicker": "화상영어 대답이 막힐 때",
+    "title": ["대답 전 3초", "시간 버는 영어 3문장"],
+    "hook": "Let me think."
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "대답 전에 시간을 버는 3문장",
+     "rows": [
+      {"label": "생각할 시간 알리기", "main": "Let me think.", "example": "Let me think for a second.", "note": "잠깐만 생각해 볼게요."},
+      {"label": "질문을 받아 주기", "main": "That's a good question.", "example": "Hmm, that's a good question.", "note": "음, 좋은 질문이에요."},
+      {"label": "말을 고르는 중일 때", "main": "How can I put it?", "example": "It was… how can I put it? …a bit awkward.", "note": "뭐라고 하면 좋을까요? 조금 어색했어요."}
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {"who": "teacher", "lines": ["What's the best trip you've ever taken?"], "ko": "지금까지 가장 좋았던 여행은 뭐예요?"},
+      {"who": "student", "mood": "think", "lines": ["That's a good question. Let me think."], "ko": "좋은 질문이에요. 잠깐만 생각해 볼게요."},
+      {"who": "teacher", "lines": ["Sure, take your time."], "ko": "그럼요, 천천히 하세요."},
+      {"who": "student", "mood": "smile", "lines": ["I'd say my trip to Jeju last year.", "The weather was perfect."], "ko": "작년 제주 여행이요. 날씨가 완벽했어요."}
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "chunking",
+    "palette": "sky",
+    "kicker": "혼자 하는 영어 읽기",
+    "title": ["영어 끊어 읽기", "쉬는 자리 3가지"],
+    "hook": "Pause here!"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "끊어 읽는 자리는 이 3가지예요",
+     "rows": [
+      {"label": "긴 주어 뒤", "main": "주어가 끝나는 곳에서 한 번 쉬어요", "example": "The man next to me / was reading.", "note": "누가 한 일인지 먼저 묶어요."},
+      {"label": "전치사 앞", "main": "장소·시간·함께한 사람 앞에서 쉬어요", "example": "I had lunch / with Mina / at a cafe.", "note": "at, in, on, with, after 같은 말 앞이에요."},
+      {"label": "접속사 앞", "main": "문장과 문장이 이어지는 곳에서 쉬어요", "example": "I stayed home / because it was raining.", "note": "and, but, because, when, if 앞이에요."}
+     ]
+    },
+    {
+     "type": "note",
+     "file": "p2_body2.png",
+     "title": "스크립트에 빗금으로 표시해요",
+     "steps": [
+      {"label": "긴 주어 뒤에서", "lines": ["The man next to me [[/]] was reading a book."]},
+      {"label": "전치사 앞에서", "lines": ["I had lunch [[/]] with Mina [[/]] at a cafe."]},
+      {"label": "접속사 앞에서", "lines": ["I stayed home [[/]] because it was raining."]}
+     ]
+    }
+   ]
+  }
+ ]
+}

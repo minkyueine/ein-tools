@@ -346,6 +346,36 @@ def scene_svg(name, p, t):
         return (tiles + headphones(900, 60, 230, acc)
                 + person(880, 330, 260, skin=SKIN[1], style='spiky', hair='#5A2E12', shirt='#FF9A3D', face='wow')
                 + sparkles([(100, 120, 50), (820, 120, 40)], '#fff'))
+    if name == 'filler':
+        # 대답 전 시간 벌기: 생각하는 학생, 모래시계, "Well…" 말풍선
+        glass = ('<svg x="800" y="200" width="270" height="380" viewBox="0 0 200 280" overflow="visible"><g transform="rotate(8 100 140)">'
+                 '<rect x="22" y="14" width="170" height="26" rx="12" fill="#16161D"/><rect x="22" y="252" width="170" height="26" rx="12" fill="#16161D"/>'
+                 '<path d="M32 30 H168 C168 96 118 112 118 140 C118 168 168 184 168 250 H32 C32 184 82 168 82 140 C82 112 32 96 32 30Z" fill="#fff" stroke="#16161D" stroke-width="7" stroke-linejoin="round"/>'
+                 f'<path d="M52 70 H148 C138 100 112 112 100 126 C88 112 62 100 52 70Z" fill="{acc}"/>'
+                 f'<path d="M100 126 V200" stroke="{acc}" stroke-width="6" stroke-dasharray="8 8"/>'
+                 f'<path d="M44 244 C50 212 80 200 100 196 C120 200 150 212 156 244Z" fill="{acc}"/>'
+                 '<rect x="10" y="4" width="180" height="26" rx="12" fill="#C98E5A" stroke="#16161D" stroke-width="6"/>'
+                 '<rect x="10" y="242" width="180" height="26" rx="12" fill="#C98E5A" stroke="#16161D" stroke-width="6"/></g></svg>')
+        dots = ''.join(f'<circle cx="{470+i*34}" cy="{250-i*34}" r="{9+i*4}" fill="#fff" stroke="#16161D" stroke-width="5"/>' for i in range(3))
+        return (person(110, 170, 380, skin=SKIN[0], style='long', hair='#3B2416', shirt='#2D5BFF', face='think', glasses=True)
+                + dots + glass + sparkles([(1090, 150, 46), (720, 520, 40)], '#fff')
+                + bubble(560, 90, 300, 120, 'Well…', '#fff', 'left', 64, rot=-4))
+    if name == 'chunking':
+        # 끊어 읽기: 문장 카드에 빨간 빗금으로 쉬는 자리를 표시
+        def ln(y, parts):
+            sp = ''.join(f'<tspan fill="{"#FF3B2F" if s == "/" else "#16161D"}">{esc(s)} </tspan>' for s in parts)
+            return f'<text x="44" y="{y}" font-family="Pretendard" font-weight="900" font-size="62" xml:space="preserve">{sp}</text>'
+        card = ('<svg x="80" y="190" width="800" height="330" viewBox="0 0 800 330" overflow="visible"><g transform="rotate(-3 400 165)">'
+                '<rect x="14" y="16" width="780" height="300" rx="30" fill="#16161D"/>'
+                '<rect x="0" y="0" width="780" height="300" rx="30" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                + ln(118, ['The man', '/', 'next to me']) + ln(170 + 62, ['/', 'was reading', '/', 'a book.'])
+                + '</g></svg>')
+        pause = ('<svg x="900" y="80" width="190" height="190" viewBox="0 0 100 100"><circle cx="54" cy="54" r="42" fill="#16161D"/>'
+                 f'<circle cx="50" cy="50" r="42" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                 '<rect x="34" y="30" width="12" height="40" rx="4" fill="#fff"/><rect x="54" y="30" width="12" height="40" rx="4" fill="#fff"/></svg>')
+        return (card + pause
+                + person(870, 320, 270, skin=SKIN[2], style='bun', hair='#16110C', shirt='#FFE04A', face='talk')
+                + sparkles([(90, 130, 50), (800, 110, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
