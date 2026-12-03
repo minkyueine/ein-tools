@@ -154,6 +154,9 @@ def icon(name, x, y, s, col, bg='#fff'):
         'pen':   f'<path d="M20 80 L70 30 L84 44 L34 94 L14 98Z" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>',
         'make':  f'<path d="M50 6 q8 10 0 18 q-8 -8 0 -18Z" fill="#FF9A3D" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/><rect x="46" y="24" width="8" height="20" rx="3" fill="{bg}" stroke="#16161D" stroke-width="5"/><rect x="12" y="44" width="76" height="46" rx="10" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M12 62 q10 12 19 0 q10 12 19 0 q10 12 19 0 q10 12 19 0" fill="none" stroke="{bg}" stroke-width="6" stroke-linecap="round"/>',
         'do':    f'<rect x="16" y="14" width="68" height="80" rx="10" fill="{bg}" stroke="#16161D" stroke-width="6"/><rect x="34" y="6" width="32" height="18" rx="7" fill="{col}" stroke="#16161D" stroke-width="5"/><path d="M30 44 l7 7 l12 -14 M30 70 l7 7 l12 -14" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 46 H72 M58 72 H72" stroke="#16161D" stroke-width="6" stroke-linecap="round"/>',
+        'at':    f'<circle cx="50" cy="52" r="40" fill="{bg}" stroke="#16161D" stroke-width="6"/><path d="M50 52 V28 M50 52 L68 62" stroke="{col}" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="52" r="5" fill="#16161D"/><path d="M38 6 H62" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>',
+        'on':    f'<rect x="10" y="16" width="80" height="76" rx="12" fill="{bg}" stroke="#16161D" stroke-width="6"/><path d="M10 40 H90" stroke="#16161D" stroke-width="6"/><path d="M30 8 V24 M70 8 V24" stroke="#16161D" stroke-width="8" stroke-linecap="round"/><rect x="36" y="50" width="28" height="30" rx="6" fill="{col}" stroke="#16161D" stroke-width="5"/>',
+        'in':    f'<rect x="10" y="16" width="80" height="76" rx="12" fill="{bg}" stroke="#16161D" stroke-width="6"/><rect x="10" y="16" width="80" height="24" rx="12" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M30 8 V24 M70 8 V24" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>' + ''.join(f'<circle cx="{28+i*15}" cy="{56+j*16}" r="4.5" fill="#16161D"/>' for j in range(2) for i in range(4)),
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -376,6 +379,26 @@ def scene_svg(name, p, t):
         return (card + pause
                 + person(870, 320, 270, skin=SKIN[2], style='bun', hair='#16110C', shirt='#FFE04A', face='talk')
                 + sparkles([(90, 130, 50), (800, 110, 40)], '#fff'))
+    if name == 'shopping':
+        # 옷 가게: 옷걸이 행거에 걸린 옷, 가격표, 쇼핑백
+        def tee(x, col):
+            return (f'<g transform="translate({x} 0)"><path d="M60 0 q-16 0 -16 14 q0 8 16 12 L10 52 H110 L60 26" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="M22 56 L-12 84 L8 116 L26 102 V230 H94 V102 L112 116 L132 84 L98 56 Q60 84 22 56Z" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></g>')
+        rack = ('<svg x="470" y="150" width="520" height="560" viewBox="0 0 520 560" overflow="visible">'
+                '<path d="M20 14 H500" stroke="#16161D" stroke-width="14" stroke-linecap="round"/>'
+                '<path d="M40 14 V540 M480 14 V540 M10 544 H70 M450 544 H510" stroke="#16161D" stroke-width="12" stroke-linecap="round"/>'
+                + tee(70, '#fff') + tee(200, acc) + tee(330, '#FF8DB8') + '</svg>')
+        tag = ('<svg x="930" y="330" width="210" height="170" viewBox="0 0 210 170" overflow="visible"><g transform="rotate(10 105 85)">'
+               '<path d="M12 16 H152 L206 84 L152 152 H12Z" fill="#16161D"/>'
+               '<path d="M0 6 H140 L194 74 L140 142 H0Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               '<circle cx="150" cy="74" r="10" fill="#16161D"/>'
+               '<text x="66" y="92" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#FF3B2F">SALE</text></g></svg>')
+        bag = ('<svg x="60" y="470" width="190" height="230" viewBox="0 0 190 230" overflow="visible">'
+               '<path d="M56 70 V40 a38 38 0 0 1 76 0 V70" fill="none" stroke="#16161D" stroke-width="10"/>'
+               '<rect x="10" y="64" width="170" height="160" rx="14" fill="#FF5B4F" stroke="#16161D" stroke-width="6"/>'
+               '<path d="M62 150 l22 22 l44 -50" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        return (rack + tag + person(170, 210, 330, skin=SKIN[1], style='curly', hair='#2A1A10', shirt='#FFE04A', face='wink', hand='wave')
+                + bag + sparkles([(420, 120, 50), (1080, 220, 44)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃

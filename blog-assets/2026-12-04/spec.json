@@ -1,0 +1,167 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "shopping",
+    "palette": "cobalt",
+    "kicker": "화상영어 롤플레이",
+    "title": [
+     "옷 가게 쇼핑 영어",
+     "매장에서 3단계"
+    ],
+    "hook": "Can I try this on?"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "옷 가게에서는 이 3단계로 말해요",
+     "rows": [
+      {
+       "label": "1단계: 찾는 것 말하기",
+       "main": "I'm looking for ___.",
+       "example": "I'm looking for a winter jacket.",
+       "note": "겨울 재킷을 찾고 있어요."
+      },
+      {
+       "label": "2단계: 사이즈·색 묻기",
+       "main": "Do you have this in ___?",
+       "example": "Do you have this in a medium?",
+       "note": "이거 미디엄 사이즈 있나요?"
+      },
+      {
+       "label": "3단계: 살지 말지 말하기",
+       "main": "I'll take it. / I'll think about it.",
+       "example": "It fits well. I'll take it.",
+       "note": "잘 맞네요. 이걸로 할게요."
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Hi, can I help you find anything?"
+       ],
+       "ko": "안녕하세요, 찾으시는 게 있나요?"
+      },
+      {
+       "who": "student",
+       "mood": "think",
+       "lines": [
+        "I'm looking for a winter jacket.",
+        "Do you have this in a medium?"
+       ],
+       "ko": "겨울 재킷을 찾고 있어요. 이거 미디엄 사이즈 있나요?"
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Can I try it on?"
+       ],
+       "ko": "입어 봐도 될까요?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus",
+    "palette": "lilac",
+    "kicker": "헷갈리는 영어 전치사",
+    "title": [
+     "in, on, at 차이",
+     "시간 표현 3가지 기준"
+    ],
+    "face": "smile",
+    "words": [
+     {
+      "w": "at",
+      "ko": "7시에",
+      "icon": "at"
+     },
+     {
+      "w": "on",
+      "ko": "월요일에",
+      "icon": "on"
+     },
+     {
+      "w": "in",
+      "ko": "12월에",
+      "icon": "in"
+     }
+    ]
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "시간 앞 in, on, at 이렇게 나눠요",
+     "rows": [
+      {
+       "label": "at: 시각 한 점",
+       "main": "at + 시각",
+       "example": "The class starts at 7:30.",
+       "note": "수업은 7시 30분에 시작해요."
+      },
+      {
+       "label": "on: 요일과 날짜",
+       "main": "on + 요일 / 날짜",
+       "example": "I have a class on Monday.",
+       "note": "월요일에 수업이 있어요."
+      },
+      {
+       "label": "in: 월·연도·계절",
+       "main": "in + 월 / 연도 / 계절",
+       "example": "I started English in December.",
+       "note": "12월에 영어를 시작했어요."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "자주 헷갈리는 시간 표현",
+     "headers": [
+      "이런 때는",
+      "이렇게 말해요"
+     ],
+     "rows": [
+      [
+       "아침에",
+       "in the morning"
+      ],
+      [
+       "밤에",
+       "at night"
+      ],
+      [
+       "월요일 아침에",
+       "on Monday morning"
+      ],
+      [
+       "내 생일에",
+       "on my birthday"
+      ],
+      [
+       "다음 주에",
+       "next week (전치사 없이)"
+      ]
+     ],
+     "footnote": "this, next, last, every 앞에는 in, on, at을 붙이지 않아요."
+    }
+   ]
+  }
+ ]
+}
