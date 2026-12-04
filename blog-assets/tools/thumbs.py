@@ -349,6 +349,23 @@ def scene_svg(name, p, t):
         return (tiles + headphones(900, 60, 230, acc)
                 + person(880, 330, 260, skin=SKIN[1], style='spiky', hair='#5A2E12', shirt='#FF9A3D', face='wow')
                 + sparkles([(100, 120, 50), (820, 120, 40)], '#fff'))
+    if name == 'vocab':
+        # 예문 단어 카드: 단어 카드(뒤)와 예문 카드(앞), 카드를 든 학생
+        def card(x, y, w, h, rot, fill, inner):
+            return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" overflow="visible"><g transform="rotate({rot} {w/2} {h/2})">'
+                    f'<rect x="12" y="14" width="{w-12}" height="{h-14}" rx="30" fill="#16161D"/>'
+                    f'<rect x="0" y="0" width="{w-12}" height="{h-14}" rx="30" fill="{fill}" stroke="#16161D" stroke-width="6"/>{inner}</g></svg>')
+        back = card(560, 110, 400, 250, -7, '#FFE04A',
+                    '<text x="194" y="92" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="30" fill="#16161D" opacity=".6">WORD</text>'
+                    '<text x="194" y="176" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="84" fill="#16161D">borrow</text>')
+        front = card(640, 330, 500, 270, 4, '#fff',
+                     f'<rect x="36" y="34" width="150" height="44" rx="22" fill="{acc}"/>'
+                     '<text x="111" y="66" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="26" fill="#fff">EXAMPLE</text>'
+                     '<rect x="174" y="100" width="176" height="54" rx="8" fill="#FFE04A"/>'
+                     '<text x="40" y="142" font-family="Pretendard" font-weight="900" font-size="50" fill="#16161D">Can I borrow</text>'
+                     '<text x="40" y="206" font-family="Pretendard" font-weight="900" font-size="50" fill="#16161D">your pen?</text>')
+        return (back + front + person(130, 190, 360, skin=SKIN[1], style='bun', hair='#3B2416', shirt='#fff', face='smile', hand='wave')
+                + icon('pen', 1010, 130, 130, acc) + sparkles([(500, 130, 50), (540, 560, 40)], '#fff'))
     if name == 'filler':
         # 대답 전 시간 벌기: 생각하는 학생, 모래시계, "Well…" 말풍선
         glass = ('<svg x="800" y="200" width="270" height="380" viewBox="0 0 200 280" overflow="visible"><g transform="rotate(8 100 140)">'
