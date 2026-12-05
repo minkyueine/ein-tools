@@ -416,6 +416,38 @@ def scene_svg(name, p, t):
                '<path d="M62 150 l22 22 l44 -50" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>')
         return (rack + tag + person(170, 210, 330, skin=SKIN[1], style='curly', hair='#2A1A10', shirt='#FFE04A', face='wink', hand='wave')
                 + bag + sparkles([(420, 120, 50), (1080, 220, 44)], '#fff'))
+    if name == 'reaction':
+        # 맞장구: 놀란 표정의 학생과 반응 말풍선들, 하트·느낌표 배지
+        heart = ('<svg x="930" y="330" width="170" height="170" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(10 50 50)">'
+                 '<path d="M54 92 C10 60 6 34 22 20 C36 8 50 18 54 30 C58 18 72 8 86 20 C102 34 98 60 54 92Z" fill="#16161D"/>'
+                 '<path d="M50 86 C6 54 2 28 18 14 C32 2 46 12 50 24 C54 12 68 2 82 14 C98 28 94 54 50 86Z" fill="#FF5B4F" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></g></svg>')
+        bang = ('<svg x="500" y="330" width="130" height="130" viewBox="0 0 100 100"><circle cx="54" cy="54" r="42" fill="#16161D"/>'
+                '<circle cx="50" cy="50" r="42" fill="#FFE04A" stroke="#16161D" stroke-width="6"/>'
+                '<rect x="43" y="22" width="14" height="36" rx="6" fill="#16161D"/><circle cx="50" cy="72" r="8" fill="#16161D"/></svg>')
+        return (person(110, 180, 380, skin=SKIN[0], style='short', hair='#5A2E12', shirt='#1E8C5E', face='wow', hand='wave')
+                + heart + bang + sparkles([(480, 150, 50), (1100, 250, 44), (860, 560, 36)], '#fff')
+                + bubble(560, 150, 340, 124, 'Really?', '#fff', 'left', 66, rot=-4)
+                + bubble(640, 440, 300, 110, 'Oh no!', '#fff', 'left', 56, rot=3))
+    if name == 'subtitle':
+        # 자막 듣기: 영상 화면과 자막 줄, CC 켜고 끄는 스위치, 헤드셋을 쓴 학생
+        screen = ('<svg x="70" y="180" width="740" height="470" viewBox="0 0 740 470" overflow="visible"><g transform="rotate(-3 370 235)">'
+                  '<rect x="14" y="16" width="720" height="430" rx="34" fill="#0A0A12"/>'
+                  '<rect x="0" y="0" width="720" height="430" rx="34" fill="#16161D" stroke="#fff" stroke-width="6"/>'
+                  '<rect x="24" y="24" width="672" height="382" rx="18" fill="#7FD3FF"/>'
+                  '<circle cx="560" cy="110" r="46" fill="#FFE04A"/>'
+                  '<path d="M24 300 Q180 200 330 290 T696 250 V388 a18 18 0 0 1 -18 18 H42 a18 18 0 0 1 -18 -18Z" fill="#2B9C6C"/>'
+                  '<circle cx="360" cy="170" r="62" fill="#fff" opacity=".92"/><path d="M340 136 L398 170 L340 204Z" fill="#16161D"/>'
+                  '<rect x="90" y="306" width="540" height="76" rx="12" fill="#16161D" opacity=".88"/>'
+                  '<text x="360" y="360" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="50" fill="#fff">I&#39;m on my way.</text>'
+                  '</g></svg>')
+        toggle = ('<svg x="840" y="90" width="290" height="150" viewBox="0 0 290 150" overflow="visible"><g transform="rotate(5 145 75)">'
+                  '<rect x="10" y="12" width="280" height="130" rx="65" fill="#0A0A12"/>'
+                  f'<rect x="0" y="0" width="280" height="130" rx="65" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                  '<text x="92" y="88" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="64" fill="#16161D">CC</text>'
+                  '<circle cx="212" cy="65" r="46" fill="#fff" stroke="#16161D" stroke-width="6"/></g></svg>')
+        return (screen + toggle
+                + person(850, 300, 290, skin=SKIN[2], style='long', hair='#16110C', shirt='#FF8DB8', face='smile', headset=True)
+                + sparkles([(90, 130, 50), (770, 130, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
