@@ -1,0 +1,153 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "taxi",
+    "palette": "night",
+    "kicker": "여행 가서 택시 탈 때",
+    "title": [
+     "화상영어 롤플레이",
+     "택시 타기 영어 3단계"
+    ],
+    "hook": "Drop me off here!"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "택시에서는 이 3단계로 말해요",
+     "rows": [
+      {
+       "label": "1단계: 목적지 말하기",
+       "main": "Could you take me to ___?",
+       "example": "Could you take me to Central Station?",
+       "note": "센트럴 역으로 가 주시겠어요?"
+      },
+      {
+       "label": "2단계: 걸리는 시간 묻기",
+       "main": "How long will it take?",
+       "example": "How long will it take to get there?",
+       "note": "거기까지 얼마나 걸릴까요?"
+      },
+      {
+       "label": "3단계: 내릴 곳 말하기",
+       "main": "You can drop me off ___.",
+       "example": "You can drop me off here, please.",
+       "note": "여기서 내려 주시면 돼요."
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Could you take me to Central Station?"
+       ],
+       "ko": "센트럴 역으로 가 주시겠어요?"
+      },
+      {
+       "who": "teacher",
+       "lines": [
+        "Sure, hop in."
+       ],
+       "ko": "네, 타세요."
+      },
+      {
+       "who": "student",
+       "mood": "think",
+       "lines": [
+        "How long will it take?"
+       ],
+       "ko": "얼마나 걸릴까요?"
+      },
+      {
+       "who": "teacher",
+       "lines": [
+        "About twenty minutes."
+       ],
+       "ko": "20분쯤 걸려요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "recording",
+    "palette": "mint",
+    "kicker": "혼자 하는 영어 발음 연습",
+    "title": [
+     "영어 발음 녹음 연습",
+     "내 목소리 듣는 3단계"
+    ],
+    "hook": "Is that my voice?"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p2_body1.png",
+     "title": "녹음으로 발음을 점검하는 3단계",
+     "rows": [
+      {
+       "label": "1단계: 짧은 문장 녹음하기",
+       "main": "원어민 음성이 있는 문장 2~3개를 골라요",
+       "example": "I usually walk to work.",
+       "note": "한 번에 15초 안쪽이면 충분해요."
+      },
+      {
+       "label": "2단계: 원음과 번갈아 듣기",
+       "main": "원음 한 번, 내 녹음 한 번씩 들어요",
+       "example": "원음 → 내 녹음 → 원음",
+       "note": "다르게 들리는 곳에 표시해요."
+      },
+      {
+       "label": "3단계: 한 군데만 고쳐 다시 녹음",
+       "main": "표시한 곳 중 하나만 골라 고쳐요",
+       "example": "walk와 work 구분하기",
+       "note": "첫 녹음과 비교해 들어 봐요."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "2단계에서 이것만 비교해요",
+     "headers": [
+      "들어 볼 것",
+      "이렇게 확인해요"
+     ],
+     "rows": [
+      [
+       "강세",
+       "힘을 준 단어가 원음과 같은가"
+      ],
+      [
+       "길이",
+       "원음보다 너무 빠르거나 느리지 않은가"
+      ],
+      [
+       "끝소리",
+       "단어 끝 자음이 들리는가"
+      ],
+      [
+       "쉬는 자리",
+       "원음과 같은 곳에서 쉬었는가"
+      ]
+     ],
+     "footnote": "한 번에 다 고치지 않아요. 하루에 한 가지만 골라요."
+    }
+   ]
+  }
+ ]
+}

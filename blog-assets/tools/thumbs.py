@@ -448,6 +448,54 @@ def scene_svg(name, p, t):
         return (screen + toggle
                 + person(850, 300, 290, skin=SKIN[2], style='long', hair='#16110C', shirt='#FF8DB8', face='smile', headset=True)
                 + sparkles([(90, 130, 50), (770, 130, 40)], '#fff'))
+    if name == 'taxi':
+        # 택시 타기: 지붕등 켠 택시, 목적지 핀, 손 흔들어 택시를 잡는 학생
+        car = ('<svg x="430" y="230" width="720" height="420" viewBox="0 0 720 420" overflow="visible">'
+               '<ellipse cx="360" cy="392" rx="340" ry="18" fill="#000" opacity=".28"/>'
+               '<rect x="296" y="20" width="150" height="62" rx="14" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               '<text x="371" y="66" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="44" fill="#16161D">TAXI</text>'
+               '<path d="M150 190 L226 92 Q236 80 254 80 H500 Q518 80 530 94 L600 190Z" fill="#FFD60A" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               '<path d="M198 186 L252 112 H356 V186Z" fill="#BFE6FF" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               '<path d="M384 186 V112 H492 L546 186Z" fill="#BFE6FF" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               '<path d="M30 318 V236 Q30 196 74 190 H640 Q694 196 696 250 V318 Q696 336 678 336 H48 Q30 336 30 318Z" fill="#FFD60A" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               + ''.join(f'<rect x="{150+i*44}" y="240" width="22" height="22" fill="#16161D"/><rect x="{172+i*44}" y="262" width="22" height="22" fill="#16161D"/>' for i in range(9)) +
+               '<path d="M370 196 V330" stroke="#16161D" stroke-width="5"/><rect x="392" y="210" width="44" height="12" rx="6" fill="#16161D"/><rect x="224" y="210" width="44" height="12" rx="6" fill="#16161D"/>'
+               '<rect x="24" y="226" width="34" height="40" rx="12" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               '<rect x="666" y="232" width="32" height="36" rx="10" fill="#FF4B3A" stroke="#16161D" stroke-width="6"/>'
+               '<circle cx="176" cy="336" r="62" fill="#16161D"/><circle cx="176" cy="336" r="26" fill="#D7DAE0"/>'
+               '<circle cx="540" cy="336" r="62" fill="#16161D"/><circle cx="540" cy="336" r="26" fill="#D7DAE0"/></svg>')
+        pin = ('<svg x="960" y="100" width="150" height="190" viewBox="0 0 100 126" overflow="visible">'
+               f'<path d="M50 6 C22 6 6 28 6 48 C6 78 50 120 50 120 C50 120 94 78 94 48 C94 28 78 6 50 6Z" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+               '<circle cx="50" cy="48" r="16" fill="#fff" stroke="#16161D" stroke-width="5"/></svg>')
+        road = '<path d="M0 668 H1200" stroke="#fff" stroke-width="8" stroke-dasharray="60 44" opacity=".35"/>'
+        return (road + pin + car
+                + person(90, 200, 350, skin=SKIN[1], style='bob', hair='#3B2416', shirt='#FF9A3D', face='talk', hand='wave', glasses=True)
+                + sparkles([(470, 150, 50), (860, 170, 38)], '#fff'))
+    if name == 'recording':
+        # 발음 녹음: 녹음 중인 휴대폰 화면(빨간 REC, 시간, 파형, 마이크)과 말하는 학생, 재생 배지
+        import math
+        bars = ''.join(f'<rect x="{52+i*20}" y="{250-h/2:.0f}" width="11" height="{h:.0f}" rx="5.5" fill="{"#FF4B3A" if i<9 else "#C9CCD6"}"/>'
+                       for i, h in enumerate(30 + 110 * abs(math.sin(i * 0.9 + 0.6)) for i in range(15)))
+        phone = ('<svg x="560" y="120" width="400" height="560" viewBox="0 0 400 560" overflow="visible"><g transform="rotate(6 200 280)">'
+                 '<rect x="16" y="18" width="380" height="530" rx="50" fill="#0A0A12"/>'
+                 '<rect x="0" y="0" width="380" height="530" rx="50" fill="#16161D"/>'
+                 '<rect x="20" y="22" width="340" height="486" rx="34" fill="#F7F4EE"/>'
+                 '<rect x="150" y="34" width="80" height="14" rx="7" fill="#16161D"/>'
+                 '<circle cx="124" cy="104" r="14" fill="#FF4B3A"/>'
+                 '<text x="150" y="120" font-family="Pretendard" font-weight="900" font-size="44" fill="#16161D">REC</text>'
+                 '<text x="190" y="184" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="40" fill="#7A7A85">00:15</text>'
+                 + bars +
+                 '<circle cx="190" cy="410" r="68" fill="#FF4B3A" stroke="#16161D" stroke-width="6"/>'
+                 '<rect x="170" y="366" width="40" height="62" rx="20" fill="#fff"/>'
+                 '<path d="M156 404 q0 36 34 36 q34 0 34 -36 M190 440 v18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'
+                 '</g></svg>')
+        play = ('<svg x="970" y="150" width="170" height="170" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(-8 50 50)">'
+                '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#FFE04A" stroke="#16161D" stroke-width="6"/>'
+                '<path d="M40 30 L72 50 L40 70Z" fill="#16161D"/></g></svg>')
+        waves = ('<path d="M452 330 q30 40 0 80 M492 300 q52 70 0 140" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>')
+        return (phone + play + waves
+                + person(100, 220, 340, skin=SKIN[3], style='bun', hair='#16110C', shirt='#FF5B4F', face='talk')
+                + icon('ear', 990, 400, 130, acc) + sparkles([(480, 150, 46), (1090, 560, 36)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
