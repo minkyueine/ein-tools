@@ -157,6 +157,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'at':    f'<circle cx="50" cy="52" r="40" fill="{bg}" stroke="#16161D" stroke-width="6"/><path d="M50 52 V28 M50 52 L68 62" stroke="{col}" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="52" r="5" fill="#16161D"/><path d="M38 6 H62" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>',
         'on':    f'<rect x="10" y="16" width="80" height="76" rx="12" fill="{bg}" stroke="#16161D" stroke-width="6"/><path d="M10 40 H90" stroke="#16161D" stroke-width="6"/><path d="M30 8 V24 M70 8 V24" stroke="#16161D" stroke-width="8" stroke-linecap="round"/><rect x="36" y="50" width="28" height="30" rx="6" fill="{col}" stroke="#16161D" stroke-width="5"/>',
         'in':    f'<rect x="10" y="16" width="80" height="76" rx="12" fill="{bg}" stroke="#16161D" stroke-width="6"/><rect x="10" y="16" width="80" height="24" rx="12" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M30 8 V24 M70 8 V24" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>' + ''.join(f'<circle cx="{28+i*15}" cy="{56+j*16}" r="4.5" fill="#16161D"/>' for j in range(2) for i in range(4)),
+        'borrow': f'<rect x="8" y="30" width="46" height="60" rx="7" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M20 30 V90" stroke="#16161D" stroke-width="5"/><path d="M94 26 H66 M78 12 L64 26 L78 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="70" r="14" fill="{bg}" stroke="#16161D" stroke-width="6"/>',
+        'lend':  f'<rect x="46" y="30" width="46" height="60" rx="7" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M58 30 V90" stroke="#16161D" stroke-width="5"/><path d="M6 26 H34 M22 12 L36 26 L22 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="70" r="14" fill="{bg}" stroke="#16161D" stroke-width="6"/>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -496,6 +498,26 @@ def scene_svg(name, p, t):
         return (phone + play + waves
                 + person(100, 220, 340, skin=SKIN[3], style='bun', hair='#16110C', shirt='#FF5B4F', face='talk')
                 + icon('ear', 990, 400, 130, acc) + sparkles([(480, 150, 46), (1090, 560, 36)], '#fff'))
+    if name == 'correction':
+        # 교정 받기: 틀린 단어에 빨간 줄을 긋고 고친 단어를 적은 종이, 빨간 펜, 확인 배지, 웃는 학생
+        paper = ('<svg x="500" y="130" width="620" height="470" viewBox="0 0 620 470" overflow="visible"><g transform="rotate(4 310 235)">'
+                 '<rect x="14" y="16" width="600" height="440" rx="30" fill="#0A0A12" opacity=".9"/>'
+                 '<rect x="0" y="0" width="600" height="440" rx="30" fill="#FFFDF6" stroke="#16161D" stroke-width="6"/>'
+                 '<path d="M50 150 H550 M50 330 H550" stroke="#D9DCE6" stroke-width="4"/>'
+                 '<text x="54" y="122" font-family="Pretendard" font-weight="900" font-size="68" fill="#16161D">Yesterday I</text>'
+                 '<text x="40" y="226" font-family="Jua" font-size="72" fill="#FF3B30">went</text>'
+                 '<text x="54" y="306" font-family="Pretendard" font-weight="900" font-size="68" fill="#9A9AA6">go</text>'
+                 '<path d="M44 290 L150 276" stroke="#FF3B30" stroke-width="10" stroke-linecap="round"/>'
+                 '<text x="176" y="306" font-family="Pretendard" font-weight="900" font-size="68" fill="#16161D">to Jeju.</text>'
+                 f'<rect x="54" y="356" width="330" height="56" rx="28" fill="{acc}" stroke="#16161D" stroke-width="5"/>'
+                 '<text x="219" y="396" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="34" fill="#16161D">go → went</text>'
+                 '</g></svg>')
+        check = ('<svg x="1000" y="90" width="150" height="150" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(8 50 50)">'
+                 '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#3FDDA8" stroke="#16161D" stroke-width="6"/>'
+                 '<path d="M30 52 L45 66 L72 36" fill="none" stroke="#16161D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+        return (paper + check + icon('pen', 960, 400, 170, '#FF3B30')
+                + person(90, 220, 350, skin=SKIN[2], style='curly', hair='#2A1A10', shirt='#FFE04A', face='smile', headset=True)
+                + sparkles([(440, 130, 50), (470, 560, 36)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃

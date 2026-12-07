@@ -1,0 +1,55 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "correction", "palette": "sky",
+    "kicker": "틀린 문장을 고치고 싶을 때",
+    "title": ["화상영어 교정 받기", "고쳐 달라는 영어 3문장"],
+    "hook": "Did I say that right?"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "교정 받을 때 쓰는 영어 3문장",
+     "rows": [
+      {"label": "수업 시작할 때 부탁하기", "main": "Please correct my mistakes.", "example": "Please correct my mistakes, even small ones.", "note": "작은 실수도 고쳐 달라고 먼저 말해 둬요"},
+      {"label": "말한 직후에 확인하기", "main": "Did I say that right?", "example": "I go there yesterday. Did I say that right?", "note": "자신 없는 문장 바로 뒤에 붙여요"},
+      {"label": "고친 문장 다시 말하기", "main": "Let me say that again.", "example": "Let me say that again. I went there yesterday.", "note": "듣고 끝내지 않고 입으로 한 번 더"}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {"who": "student", "mood": "think", "lines": ["I go to Jeju last weekend.", "Did I say that right?"], "ko": "지난 주말에 제주에 갔어요. 맞게 말했나요?"},
+      {"who": "teacher", "lines": ["Almost! Say “I went to Jeju.”"], "ko": "거의 맞아요! “I went to Jeju.”라고 해요."},
+      {"who": "student", "lines": ["Let me say that again.", "I went to Jeju last weekend."], "ko": "고친 문장을 처음부터 다시 말해요."}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus", "palette": "tomato",
+    "kicker": "빌리다? 빌려주다?",
+    "title": ["borrow와 lend 차이", "구분하는 3가지 기준"],
+    "face": "wink",
+    "words": [{"w": "borrow", "ko": "빌리다", "icon": "borrow"}, {"w": "lend", "ko": "빌려주다", "icon": "lend"}]
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "borrow와 lend 한눈에 보기",
+     "headers": ["borrow (빌리다)", "lend (빌려주다)"],
+     "rows": [
+      ["물건이 나에게 와요", "물건이 나에게서 나가요"],
+      ["borrow A from B", "lend B A / lend A to B"],
+      ["Can I borrow ~?", "Can you lend me ~?"],
+      ["과거형 borrowed", "과거형 lent"]
+     ],
+     "footnote": "같은 장면이라도 누구를 주어로 두느냐에 따라 동사가 달라져요."},
+    {"type": "cards", "file": "p2_body2.png", "title": "같은 장면, 두 가지 문장",
+     "rows": [
+      {"label": "받는 사람이 주어", "main": "I borrowed a book from Mina.", "example": "Can I borrow your pen?", "note": "나는 미나에게 책을 빌렸어요"},
+      {"label": "주는 사람이 주어", "main": "Mina lent me a book.", "example": "Can you lend me your pen?", "note": "미나가 나에게 책을 빌려줬어요"}
+     ]}
+   ]
+  }
+ ]
+}
