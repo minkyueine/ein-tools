@@ -159,6 +159,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'in':    f'<rect x="10" y="16" width="80" height="76" rx="12" fill="{bg}" stroke="#16161D" stroke-width="6"/><rect x="10" y="16" width="80" height="24" rx="12" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M30 8 V24 M70 8 V24" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>' + ''.join(f'<circle cx="{28+i*15}" cy="{56+j*16}" r="4.5" fill="#16161D"/>' for j in range(2) for i in range(4)),
         'borrow': f'<rect x="8" y="30" width="46" height="60" rx="7" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M20 30 V90" stroke="#16161D" stroke-width="5"/><path d="M94 26 H66 M78 12 L64 26 L78 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="70" r="14" fill="{bg}" stroke="#16161D" stroke-width="6"/>',
         'lend':  f'<rect x="46" y="30" width="46" height="60" rx="7" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M58 30 V90" stroke="#16161D" stroke-width="5"/><path d="M6 26 H34 M22 12 L36 26 L22 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="70" r="14" fill="{bg}" stroke="#16161D" stroke-width="6"/>',
+        'n13':   f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#16161D">13</text>',
+        'n30':   f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#16161D">30</text>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -450,6 +452,26 @@ def scene_svg(name, p, t):
         return (screen + toggle
                 + person(850, 300, 290, skin=SKIN[2], style='long', hair='#16110C', shirt='#FF8DB8', face='smile', headset=True)
                 + sparkles([(90, 130, 50), (770, 130, 40)], '#fff'))
+    if name == 'cafe':
+        # 카페 주문: 메뉴판, 계산대 뒤 직원, 테이크아웃 컵, 주문하는 손님
+        menu = ('<svg x="570" y="112" width="220" height="220" viewBox="0 0 250 250" overflow="visible">'
+                '<rect x="6" y="6" width="238" height="238" rx="18" fill="#16161D" stroke="#fff" stroke-width="6"/>'
+                f'<text x="125" y="62" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="40" fill="{acc}">MENU</text>'
+                + ''.join(f'<text x="30" y="{112+i*44}" font-family="Pretendard" font-weight="700" font-size="27" fill="#fff">{n}</text>'
+                          f'<text x="220" y="{112+i*44}" text-anchor="end" font-family="Pretendard" font-weight="700" font-size="27" fill="#fff">{c}</text>'
+                          for i, (n, c) in enumerate([('Latte', '4.5'), ('Americano', '4.0'), ('Mocha', '5.0')]))
+                + '</svg>')
+        counter = ('<rect x="520" y="520" width="700" height="200" rx="18" fill="#C98E66" stroke="#16161D" stroke-width="6"/>'
+                   '<rect x="500" y="496" width="740" height="44" rx="14" fill="#F3E3CF" stroke="#16161D" stroke-width="6"/>')
+        cup = ('<svg x="610" y="352" width="135" height="180" viewBox="0 0 150 200" overflow="visible">'
+               '<path d="M60 0 L72 50" stroke="#FF5B4F" stroke-width="10" stroke-linecap="round"/>'
+               '<rect x="14" y="44" width="122" height="22" rx="10" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               '<path d="M24 66 H126 L114 192 H36Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               f'<path d="M29 104 H121 L117 150 H33Z" fill="{acc}" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/></svg>')
+        return (menu + person(840, 190, 300, skin=SKIN[0], style='short', hair='#5A2E12', shirt='#1E8C5E', face='smile')
+                + counter + cup
+                + person(90, 200, 360, skin=SKIN[1], style='bun', hair='#2A1A10', shirt='#FF8DB8', face='talk', hand='wave')
+                + sparkles([(500, 150, 46), (1100, 130, 38), (470, 420, 34)], '#fff'))
     if name == 'taxi':
         # 택시 타기: 지붕등 켠 택시, 목적지 핀, 손 흔들어 택시를 잡는 학생
         car = ('<svg x="430" y="230" width="720" height="420" viewBox="0 0 720 420" overflow="visible">'

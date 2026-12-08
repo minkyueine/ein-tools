@@ -1,0 +1,56 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "cafe", "palette": "cobalt",
+    "kicker": "해외 카페에서 주문할 때",
+    "title": ["화상영어 롤플레이", "카페 주문 영어 3단계"],
+    "hook": "Can I get a latte?"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "카페 주문 롤플레이 3단계",
+     "rows": [
+      {"label": "1단계 · 메뉴와 사이즈", "main": "Can I get a ___, please?", "example": "Can I get a medium iced latte, please?", "note": "사이즈 → 아이스/핫 → 메뉴 순서"},
+      {"label": "2단계 · 옵션 바꾸기", "main": "Could I get that with ___?", "example": "Could I get that with oat milk?", "note": "우유, 얼음, 시럽을 바꿀 때"},
+      {"label": "3단계 · 마무리 질문", "main": "For here or to go?", "example": "To go, please.", "note": "매장에서 마시면 For here, please."}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "롤플레이는 이렇게 이어져요",
+     "turns": [
+      {"who": "student", "mood": "smile", "lines": ["Can I get a medium iced latte, please?", "Could I get that with oat milk?"], "ko": "아이스 라테 중간 사이즈요. 귀리 우유로 바꿀 수 있나요?"},
+      {"who": "teacher", "lines": ["Sure. For here or to go?"], "ko": "네. 드시고 가세요, 가져가세요?"},
+      {"who": "student", "lines": ["To go, please."], "ko": "가져갈게요."}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus", "palette": "lilac",
+    "kicker": "thirteen? thirty?",
+    "title": ["영어 숫자 듣기 연습", "13과 30 구분법 3가지"],
+    "face": "think",
+    "words": [{"w": "thirteen", "ko": "뒤를 길고 세게", "icon": "n13"}, {"w": "thirty", "ko": "앞을 세게, 짧게", "icon": "n30"}]
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "-teen과 -ty, 이렇게 달라요",
+     "headers": ["-teen (13~19)", "-ty (30~90)"],
+     "rows": [
+      ["thirTEEN · 뒤가 세고 길게", "THIRty · 앞이 세고 짧게"],
+      ["끝에 n 소리가 남아요", "'이'로 짧게 끝나요"],
+      ["t가 또렷하게 들려요", "t가 부드럽게 들리기도"],
+      ["fourteen · fifteen", "forty · fifty"]
+     ],
+     "footnote": "대략적인 경향이에요. 말하는 사람, 지역, 문장 속 위치에 따라 달라질 수 있어요."},
+    {"type": "note", "file": "p2_body2.png", "title": "숫자 듣기 연습 노트",
+     "steps": [
+      {"label": "한 쌍씩 번갈아 듣기", "lines": ["thirteen / thirty", "fifteen / fifty"]},
+      {"label": "문장으로 듣고 숫자만 적기", "lines": ["It's [[thirteen]] dollars.  → 13", "It's [[thirty]] dollars.  → 30"]},
+      {"label": "틀린 쌍에 메모하기", "big": false, "lines": ["15 / 50 → 끝의 n 소리를 놓침", "다음엔 끝소리가 남는지부터 듣기"]}
+     ]}
+   ]
+  }
+ ]
+}
