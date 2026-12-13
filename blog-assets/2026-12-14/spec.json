@@ -1,0 +1,54 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "lostfound", "palette": "forest",
+    "kicker": "여행 중 물건을 잃어버렸을 때",
+    "title": ["화상영어 롤플레이", "분실물 찾기 영어 3단계"],
+    "hook": "I lost my wallet!"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "분실물 찾기 롤플레이 3단계",
+     "rows": [
+      {"label": "1단계 · 잃어버린 물건 말하기", "main": "I think I left my ___ on ___.", "example": "I think I left my wallet on the subway.", "note": "무엇을, 어디에 두고 왔는지 한 문장으로"},
+      {"label": "2단계 · 생김새 설명하기", "main": "It's a ___ with ___.", "example": "It's a small black wallet with a zipper.", "note": "크기 → 색 → 물건 순서"},
+      {"label": "3단계 · 연락처 남기기", "main": "Could you call me if you find it?", "example": "Here's my phone number.", "note": "찾으면 어떻게 연락받을지까지"}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "롤플레이는 이렇게 이어져요",
+     "turns": [
+      {"who": "student", "mood": "wow", "lines": ["Excuse me, I think I left", "my wallet on the subway."], "ko": "실례합니다, 지하철에 지갑을 두고 내린 것 같아요."},
+      {"who": "teacher", "lines": ["Oh no. What does it look like?"], "ko": "저런. 어떻게 생겼나요?"},
+      {"who": "student", "lines": ["It's a small black wallet", "with a zipper."], "ko": "지퍼가 달린 작은 검은색 지갑이에요."}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene", "scene": "spaced", "palette": "pink",
+    "kicker": "외워도 자꾸 잊어버린다면",
+    "title": ["영어 복습 주기 정하기", "잊기 전에 보는 3번"],
+    "hook": "One more look!"
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "복습 3번, 언제 무엇을 할까요",
+     "headers": ["언제", "무엇을"],
+     "rows": [
+      ["배운 날 밤 · 5분", "문장 3개를 소리 내어 읽기"],
+      ["다음 날 아침 · 3분", "한국어 뜻만 보고 영어로 말하기"],
+      ["일주일 뒤 · 5분", "단어를 바꿔 내 문장 만들기"]
+     ],
+     "footnote": "간격은 예시예요. 내 생활에 맞게 조금씩 바꿔도 괜찮아요."},
+    {"type": "note", "file": "p2_body2.png", "title": "복습 노트는 이렇게 써요",
+     "steps": [
+      {"label": "배운 날 밤 · 읽기", "lines": ["I'm [[looking forward to]] the trip."]},
+      {"label": "다음 날 아침 · 가리고 말하기", "lines": ["그 여행이 기대돼요. → ?"]},
+      {"label": "일주일 뒤 · 내 문장", "lines": ["I'm [[looking forward to]] the weekend."]}
+     ]}
+   ]
+  }
+ ]
+}

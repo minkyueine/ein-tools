@@ -540,6 +540,52 @@ def scene_svg(name, p, t):
         return (paper + check + icon('pen', 960, 400, 170, '#FF3B30')
                 + person(90, 220, 350, skin=SKIN[2], style='curly', hair='#2A1A10', shirt='#FFE04A', face='smile', headset=True)
                 + sparkles([(440, 130, 50), (470, 560, 36)], '#fff'))
+    if name == 'lostfound':
+        # 분실물 센터: LOST & FOUND 간판과 창구, 선반 위 물건(우산·가방), 물음표가 붙은 지갑, 걱정하는 학생
+        sign = ('<svg x="520" y="70" width="600" height="130" viewBox="0 0 600 130" overflow="visible"><g transform="rotate(-3 300 65)">'
+                '<rect x="10" y="12" width="580" height="110" rx="24" fill="#0A0A12"/>'
+                f'<rect x="0" y="0" width="580" height="110" rx="24" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                '<text x="290" y="76" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="62" fill="#16161D">LOST &amp; FOUND</text></g></svg>')
+        desk = ('<svg x="480" y="240" width="680" height="460" viewBox="0 0 680 460" overflow="visible">'
+                '<rect x="20" y="150" width="640" height="24" rx="8" fill="#16161D"/>'
+                '<path d="M130 150 V96 M130 96 q-64 -84 -100 0 Z" fill="#FF5B4F" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<path d="M130 60 V150 q0 18 -16 18" fill="none" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>'
+                '<path d="M130 96 q64 -84 100 0 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<path d="M300 70 q0 -44 50 -44 q50 0 50 44" fill="none" stroke="#16161D" stroke-width="10"/>'
+                '<rect x="262" y="64" width="176" height="88" rx="18" fill="#5EC3FF" stroke="#16161D" stroke-width="6"/>'
+                '<rect x="330" y="92" width="40" height="26" rx="6" fill="#fff" stroke="#16161D" stroke-width="5"/>'
+                '<rect x="490" y="86" width="130" height="66" rx="12" fill="#FFE04A" stroke="#16161D" stroke-width="6"/>'
+                '<path d="M490 108 H620" stroke="#16161D" stroke-width="5"/>'
+                '<rect x="0" y="250" width="680" height="210" rx="26" fill="#FFFDF6" stroke="#16161D" stroke-width="6"/>'
+                '<rect x="0" y="250" width="680" height="46" rx="20" fill="#16161D"/>'
+                '<g transform="translate(-170 -6) rotate(-8 340 372)">'
+                '<rect x="238" y="322" width="220" height="130" rx="20" fill="#0A0A12" opacity="0"/>'
+                '<rect x="228" y="312" width="220" height="130" rx="20" fill="#8B5A3C" stroke="#16161D" stroke-width="6"/>'
+                '<path d="M228 356 H448" stroke="#16161D" stroke-width="5"/>'
+                '<rect x="392" y="342" width="72" height="44" rx="14" fill="#C98E66" stroke="#16161D" stroke-width="5"/><circle cx="414" cy="364" r="8" fill="#FFE04A" stroke="#16161D" stroke-width="4"/></g>'
+                '</svg>')
+        q = ('<svg x="1010" y="430" width="150" height="150" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(10 50 50)">'
+             '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#FF5B4F" stroke="#16161D" stroke-width="6"/>'
+             '<text x="50" y="72" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="64" fill="#fff">?</text></g></svg>')
+        return (sign + desk + q
+                + person(80, 230, 350, skin=SKIN[0], style='spiky', hair='#2A1A10', shirt='#FFE04A', face='wow')
+                + sparkles([(430, 200, 46), (60, 150, 36)], '#fff'))
+    if name == 'spaced':
+        # 복습 주기: 오늘·내일·일주일 뒤 달력 세 장이 화살표로 이어지고, 각 장에 체크 표시. 윙크하는 학생
+        def chk(x, y):
+            return (f'<svg x="{x}" y="{y}" width="84" height="84" viewBox="0 0 100 100" overflow="visible">'
+                    '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#3FDDA8" stroke="#16161D" stroke-width="6"/>'
+                    '<path d="M30 52 L45 66 L72 36" fill="none" stroke="#16161D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        def arrow(x, y):
+            return (f'<path d="M{x} {y} q34 -40 68 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>'
+                    f'<path d="M{x+50} {y-22} L{x+70} {y+2} L{x+40} {y+6}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>')
+        cals = (calendar(430, 300, 220, '#FFE04A', top='오늘', num='1')
+                + calendar(690, 220, 220, '#5EC3FF', top='내일', num='2')
+                + calendar(950, 140, 220, '#FF8A5C', top='7일 뒤', num='3'))
+        return (arrow(610, 270) + arrow(870, 190) + cals
+                + chk(580, 470) + chk(840, 390) + chk(1100, 310)
+                + person(60, 240, 340, skin=SKIN[2], style='long', hair='#3B2416', shirt='#2D5BFF', face='wink', glasses=True)
+                + sparkles([(420, 150, 50), (1010, 590, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
