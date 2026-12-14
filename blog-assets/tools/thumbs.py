@@ -161,6 +161,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'lend':  f'<rect x="46" y="30" width="46" height="60" rx="7" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M58 30 V90" stroke="#16161D" stroke-width="5"/><path d="M6 26 H34 M22 12 L36 26 L22 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="70" r="14" fill="{bg}" stroke="#16161D" stroke-width="6"/>',
         'n13':   f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#16161D">13</text>',
         'n30':   f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#16161D">30</text>',
+        'fun':   f'<path d="M50 6 C26 6 14 24 14 40 C14 60 34 74 50 74 C66 74 86 60 86 40 C86 24 74 6 50 6Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M44 74 L56 74 L50 84Z" fill="#16161D"/><path d="M50 84 q-10 6 0 12" fill="none" stroke="#16161D" stroke-width="5" stroke-linecap="round"/><path d="M34 26 q6 -10 16 -10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+        'funny': f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M24 40 L38 46 L24 52 M76 40 L62 46 L76 52" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 60 Q50 92 72 60Z" fill="#16161D"/><path d="M38 72 Q50 82 62 72Z" fill="#FF8A8A"/>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -586,6 +588,21 @@ def scene_svg(name, p, t):
                 + chk(580, 470) + chk(840, 390) + chk(1100, 310)
                 + person(60, 240, 340, skin=SKIN[2], style='long', hair='#3B2416', shirt='#2D5BFF', face='wink', glasses=True)
                 + sparkles([(420, 150, 50), (1010, 590, 40)], '#fff'))
+    if name == 'example':
+        # 예문 부탁하기: 예문 카드 세 장이 겹쳐 있고 맨 위 카드에 e.g. 배지와 밑줄 친 표현. 손 든 학생
+        def card(x, y, rot, fill, body):
+            return (f'<svg x="{x}" y="{y}" width="560" height="300" viewBox="0 0 560 300" overflow="visible"><g transform="rotate({rot} 280 150)">'
+                    '<rect x="12" y="14" width="540" height="280" rx="30" fill="#0A0A12" opacity=".9"/>'
+                    f'<rect x="0" y="0" width="540" height="280" rx="30" fill="{fill}" stroke="#16161D" stroke-width="6"/>{body}</g></svg>')
+        top = ('<rect x="36" y="32" width="130" height="60" rx="30" fill="#FF5B4F" stroke="#16161D" stroke-width="5"/>'
+               '<text x="101" y="75" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="38" fill="#fff">e.g.</text>'
+               '<rect x="146" y="128" width="118" height="62" rx="10" fill="#FFE04A"/>'
+               '<text x="40" y="176" font-family="Pretendard" font-weight="900" font-size="58" fill="#16161D">I’m into hiking.</text>'
+               '<path d="M40 226 H400" stroke="#D9DCE6" stroke-width="8" stroke-linecap="round"/>')
+        return (card(560, 110, 9, '#5EC3FF', '') + card(540, 190, -2, '#FF8DB8', '') + card(500, 290, -7, '#FFFDF6', top)
+                + icon('bulb', 1010, 70, 150, '#FFE04A')
+                + person(70, 230, 350, skin=SKIN[1], style='bob', hair='#5A2E12', shirt='#2D5BFF', face='talk', headset=True, hand='wave')
+                + sparkles([(440, 140, 48), (1090, 560, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃

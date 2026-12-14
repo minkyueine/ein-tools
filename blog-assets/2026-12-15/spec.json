@@ -1,0 +1,55 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "example", "palette": "lemon",
+    "kicker": "설명만 듣고 감이 안 올 때",
+    "title": ["화상영어 예문 부탁하기", "예시 달라는 영어 3문장"],
+    "hook": "Can I get an example?"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "예문을 부탁하는 영어 3문장",
+     "rows": [
+      {"label": "예문 하나 부탁하기", "main": "Could you give me an example?", "example": "Could you give me an example with “into”?", "note": "설명이 끝난 바로 뒤에 물어요"},
+      {"label": "언제 쓰는지 묻기", "main": "When would you use it?", "example": "When would you use it in daily life?", "note": "쓰는 상황까지 함께 들어요"},
+      {"label": "내 문장 확인받기", "main": "Can I try one?", "example": "Can I try one? I’m into baking these days.", "note": "들은 예문을 내 이야기로 바꿔요"}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {"who": "student", "mood": "think", "lines": ["I see. Could you give me", "an example?"], "ko": "그렇군요. 예문 하나만 들어 주실 수 있나요?"},
+      {"who": "teacher", "lines": ["Sure. “I’m into hiking these days.”"], "ko": "그럼요. “요즘 등산에 푹 빠졌어요.”"},
+      {"who": "student", "lines": ["Can I try one?", "I’m into baking these days."], "ko": "저도 해 볼게요. 요즘 베이킹에 푹 빠졌어요."}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus", "palette": "tangerine",
+    "kicker": "재미있었다? 웃겼다?",
+    "title": ["fun과 funny 차이", "구분하는 3가지 기준"],
+    "face": "smile",
+    "words": [{"w": "fun", "ko": "즐거운", "icon": "fun"}, {"w": "funny", "ko": "웃긴", "icon": "funny"}]
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "fun과 funny 한눈에 보기",
+     "headers": ["fun (즐거운)", "funny (웃긴)"],
+     "rows": [
+      ["시간이 즐거웠을 때", "웃음이 났을 때"],
+      ["The trip was fun.", "The movie was funny."],
+      ["명사로도 써요: have fun", "형용사로만 써요"],
+      ["강조는 so much fun", "강조는 so funny"]
+     ],
+     "footnote": "funny는 문맥에 따라 ‘이상한’이라는 뜻으로 쓰일 때도 있어요."},
+    {"type": "cards", "file": "p2_body2.png", "title": "같은 주말, 뜻이 다른 두 문장",
+     "rows": [
+      {"label": "즐거운 시간을 보냈어요", "main": "The party was fun.", "example": "I had so much fun at the party.", "note": "파티가 즐거웠어요"},
+      {"label": "웃음이 나왔어요", "main": "The party was funny.", "example": "My friend told a funny story.", "note": "파티가 웃겼어요 (뜻이 달라져요)"}
+     ]}
+   ]
+  }
+ ]
+}
