@@ -1,0 +1,147 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "greeting",
+    "palette": "mint",
+    "kicker": "How are you?에 답할 때",
+    "title": [
+     "화상영어 안부 인사",
+     "I’m fine 대신 3가지"
+    ],
+    "hook": "Pretty good, actually!"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "How are you?에 답하는 3가지",
+     "rows": [
+      {
+       "label": "기분을 다른 말로 답하기",
+       "main": "I’m pretty good.",
+       "example": "I’m a bit tired today.",
+       "note": "오늘 상태에 맞는 말을 골라요"
+      },
+      {
+       "label": "이유 한 줄 붙이기",
+       "main": "I just got off work.",
+       "example": "I’m a bit tired. I just got off work.",
+       "note": "선생님이 이어서 물어볼 거리가 생겨요"
+      },
+      {
+       "label": "선생님에게 되묻기",
+       "main": "How about you?",
+       "example": "How’s your day going?",
+       "note": "답만 하고 끝내지 않아요"
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업 첫 1분은 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Hi! How are you today?"
+       ],
+       "ko": "안녕하세요! 오늘 어떠세요?"
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "I’m pretty good.",
+        "I had a day off today."
+       ],
+       "ko": "꽤 좋아요. 오늘 쉬는 날이었거든요."
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "How about you?"
+       ],
+       "ko": "선생님은 어떠세요?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "stress",
+    "palette": "night",
+    "kicker": "또박또박 읽어도 어색하다면",
+    "title": [
+     "영어 단어 강세 연습",
+     "세게 읽는 곳 3단계"
+    ],
+    "hook": "ba-NA-na!"
+   },
+   "body": [
+    {
+     "type": "note",
+     "file": "p2_body1.png",
+     "title": "강세 연습은 이렇게 해요",
+     "steps": [
+      {
+       "label": "사전에서 강세 위치 찾기",
+       "lines": [
+        "banana → ba-[[NA]]-na"
+       ]
+      },
+      {
+       "label": "손으로 박자 치며 읽기",
+       "lines": [
+        "톡 - [[쿵]] - 톡"
+       ]
+      },
+      {
+       "label": "문장에 넣어 말하기",
+       "lines": [
+        "I’d like a ba[[NA]]na."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "강세 자리가 다른 단어들",
+     "headers": [
+      "단어",
+      "세게 읽는 곳"
+     ],
+     "rows": [
+      [
+       "banana",
+       "ba-NA-na"
+      ],
+      [
+       "hotel",
+       "ho-TEL"
+      ],
+      [
+       "coffee",
+       "COF-fee"
+      ],
+      [
+       "computer",
+       "com-PU-ter"
+      ]
+     ],
+     "footnote": "대문자로 쓴 부분이 강세예요. 정확한 소리는 사전 음성으로 확인해요."
+    }
+   ]
+  }
+ ]
+}

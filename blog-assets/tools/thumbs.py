@@ -603,6 +603,45 @@ def scene_svg(name, p, t):
                 + icon('bulb', 1010, 70, 150, '#FFE04A')
                 + person(70, 230, 350, skin=SKIN[1], style='bob', hair='#5A2E12', shirt='#2D5BFF', face='talk', headset=True, hand='wave')
                 + sparkles([(440, 140, 48), (1090, 560, 40)], '#fff'))
+    if name == 'greeting':
+        # 안부 인사: "How are you?" 말풍선 아래 줄 그어진 "I'm fine." 쪽지와 기분 얼굴 세 개(신남·피곤·바쁨). 손 흔드는 학생
+        def mood(x, y, fill, eyes, mouth, rot=0):
+            return (f'<svg x="{x}" y="{y}" width="150" height="150" viewBox="0 0 100 100" overflow="visible"><g transform="rotate({rot} 50 50)">'
+                    '<circle cx="55" cy="55" r="44" fill="#16161D"/>'
+                    f'<circle cx="50" cy="50" r="44" fill="{fill}" stroke="#16161D" stroke-width="6"/>{eyes}{mouth}</g></svg>')
+        happy = mood(520, 440, '#FFE04A',
+                     '<path d="M28 42 Q36 32 44 42 M56 42 Q64 32 72 42" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round"/>',
+                     '<path d="M30 58 Q50 84 70 58Z" fill="#16161D"/>', -6)
+        tired = mood(700, 470, '#B7A3FF',
+                     '<path d="M26 44 H44 M56 44 H74" stroke="#16161D" stroke-width="6" stroke-linecap="round"/>',
+                     '<ellipse cx="50" cy="68" rx="9" ry="11" fill="#16161D"/>'
+                     '<text x="78" y="20" font-family="Pretendard" font-weight="900" font-size="26" fill="#16161D">z</text>', 4)
+        busy = mood(880, 440, '#FF8A5C',
+                    '<circle cx="36" cy="44" r="6" fill="#16161D"/><circle cx="64" cy="44" r="6" fill="#16161D"/>'
+                    '<path d="M80 22 q8 12 0 18 q-8 -6 0 -18Z" fill="#5EC3FF" stroke="#16161D" stroke-width="3"/>',
+                    '<path d="M34 68 q8 -8 16 0 q8 8 16 0" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round"/>', 7)
+        fine = ('<svg x="820" y="300" width="300" height="100" viewBox="0 0 300 100" overflow="visible"><g transform="rotate(5 150 50)">'
+                '<rect x="6" y="8" width="290" height="84" rx="20" fill="#16161D"/>'
+                '<rect x="0" y="0" width="290" height="84" rx="20" fill="#fff" stroke="#16161D" stroke-width="5"/>'
+                '<text x="145" y="58" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="46" fill="#9A9AA6">I’m fine.</text>'
+                '<path d="M30 46 L262 38" stroke="#FF3B30" stroke-width="9" stroke-linecap="round"/></g></svg>')
+        return (person(80, 210, 370, skin=SKIN[3], style='curly', hair='#16110C', shirt='#FF5B4F', face='smile', headset=True, hand='wave')
+                + fine + happy + tired + busy
+                + sparkles([(450, 170, 48), (1100, 180, 40)], '#fff')
+                + bubble(500, 150, 480, 124, 'How are you?', '#fff', 'left', 62, rot=-3))
+    if name == 'stress':
+        # 단어 강세: ba-NA-na 음절 블록 세 개 중 가운데만 크게, 위에 강세 점. 박자 맞춰 말하는 학생
+        def blk(x, y, s, txt, fill, fs):
+            return (f'<rect x="{x+12}" y="{y+14}" width="{s}" height="{s}" rx="{s*0.18:.0f}" fill="#0A0A12"/>'
+                    f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{s*0.18:.0f}" fill="{fill}" stroke="#16161D" stroke-width="6"/>'
+                    f'<text x="{x+s/2}" y="{y+s/2+fs*0.34:.0f}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="{fs}" fill="#16161D">{txt}</text>')
+        dot = ('<circle cx="776" cy="150" r="30" fill="#0A0A12"/><circle cx="770" cy="144" r="30" fill="#FF5B4F" stroke="#16161D" stroke-width="6"/>')
+        small = '<circle cx="545" cy="290" r="13" fill="#fff" opacity=".85"/><circle cx="995" cy="290" r="13" fill="#fff" opacity=".85"/>'
+        beat = ('<path d="M1090 250 q26 30 0 60 M1124 226 q46 54 0 108" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>')
+        return (blk(470, 330, 150, 'ba', '#fff', 74) + blk(640, 200, 260, 'NA', acc, 150) + blk(920, 330, 150, 'na', '#fff', 74)
+                + dot + small + beat
+                + person(70, 230, 350, skin=SKIN[0], style='bun', hair='#5A2E12', shirt='#4FDDB0', face='talk', hand='chin')
+                + sparkles([(440, 130, 48), (1090, 520, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
