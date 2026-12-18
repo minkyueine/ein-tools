@@ -163,6 +163,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'n30':   f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="52" fill="#16161D">30</text>',
         'fun':   f'<path d="M50 6 C26 6 14 24 14 40 C14 60 34 74 50 74 C66 74 86 60 86 40 C86 24 74 6 50 6Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M44 74 L56 74 L50 84Z" fill="#16161D"/><path d="M50 84 q-10 6 0 12" fill="none" stroke="#16161D" stroke-width="5" stroke-linecap="round"/><path d="M34 26 q6 -10 16 -10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
         'funny': f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M24 40 L38 46 L24 52 M76 40 L62 46 L76 52" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 60 Q50 92 72 60Z" fill="#16161D"/><path d="M38 72 Q50 82 62 72Z" fill="#FF8A8A"/>',
+        'much':  f'<path d="M22 14 H78 L70 92 H30 Z" fill="{bg}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/><path d="M26 44 q12 -8 24 0 q12 8 24 0 L69 89 H31 Z" fill="{col}"/><path d="M22 14 H78 L70 92 H30 Z" fill="none" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>',
+        'many':  ''.join(f'<circle cx="{cx}" cy="{cy}" r="17" fill="{col}" stroke="#16161D" stroke-width="5"/><path d="M{cx} {cy-17} q2 -9 9 -11" fill="none" stroke="#16161D" stroke-width="4" stroke-linecap="round"/>' for cx, cy in [(26,34),(64,30),(44,62),(80,64),(20,84)]),
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -572,6 +574,35 @@ def scene_svg(name, p, t):
         return (sign + desk + q
                 + person(80, 230, 350, skin=SKIN[0], style='spiky', hair='#2A1A10', shirt='#FFE04A', face='wow')
                 + sparkles([(430, 200, 46), (60, 150, 36)], '#fff'))
+    if name == 'refund':
+        # 환불 창구: RETURNS 간판, 계산대 위 쇼핑백과 긴 영수증, 되돌아가는 화살표, 말하는 학생
+        sign = ('<svg x="540" y="70" width="560" height="130" viewBox="0 0 560 130" overflow="visible"><g transform="rotate(3 280 65)">'
+                '<rect x="10" y="12" width="540" height="110" rx="24" fill="#0A0A12"/>'
+                f'<rect x="0" y="0" width="540" height="110" rx="24" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                '<text x="270" y="76" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="62" fill="#16161D">RETURNS</text></g></svg>')
+        desk = ('<svg x="480" y="230" width="680" height="470" viewBox="0 0 680 470" overflow="visible">'
+                # 쇼핑백
+                '<path d="M96 96 q0 -62 54 -62 q54 0 54 62" fill="none" stroke="#16161D" stroke-width="9"/>'
+                '<path d="M50 92 H250 L266 262 H34 Z" fill="#5EC3FF" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<path d="M112 150 l38 -22 l38 22 l-16 14 v50 h-44 v-50 Z" fill="#fff" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/>'
+                # 영수증
+                '<g transform="rotate(7 470 150)">'
+                '<path d="M380 30 H560 V250 l-22 -16 l-23 16 l-22 -16 l-23 16 l-23 -16 l-22 16 l-23 -16 l-22 16 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<text x="470" y="78" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="30" fill="#16161D">RECEIPT</text>'
+                '<path d="M404 108 H536 M404 138 H500 M404 168 H536" stroke="#B9C2D0" stroke-width="8" stroke-linecap="round"/>'
+                '<path d="M404 204 H460" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>'
+                '<path d="M492 204 H536" stroke="#FF5B4F" stroke-width="8" stroke-linecap="round"/></g>'
+                # 계산대
+                '<rect x="0" y="262" width="680" height="208" rx="26" fill="#FFFDF6" stroke="#16161D" stroke-width="6"/>'
+                '<rect x="0" y="262" width="680" height="46" rx="20" fill="#16161D"/>'
+                '</svg>')
+        arrow = ('<svg x="990" y="440" width="160" height="160" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(-8 50 50)">'
+                 '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#FFE04A" stroke="#16161D" stroke-width="6"/>'
+                 '<path d="M70 58 q0 14 -18 14 H36 M46 60 L32 72 L46 84" transform="translate(0 -14)" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+                 '<path d="M30 42 q0 -14 18 -14 H64 M54 16 L68 28 L54 40" fill="none" stroke="#16161D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+        return (sign + desk + arrow
+                + person(80, 230, 350, skin=SKIN[2], style='bun', hair='#3B2416', shirt='#2D5BFF', face='talk')
+                + sparkles([(440, 190, 46), (60, 150, 36)], '#fff'))
     if name == 'spaced':
         # 복습 주기: 오늘·내일·일주일 뒤 달력 세 장이 화살표로 이어지고, 각 장에 체크 표시. 윙크하는 학생
         def chk(x, y):

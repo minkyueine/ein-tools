@@ -1,0 +1,55 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "refund", "palette": "tomato",
+    "kicker": "산 물건을 되돌려야 할 때",
+    "title": ["화상영어 롤플레이", "환불 요청 영어 3단계"],
+    "hook": "Can I get a refund?"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "환불 요청 롤플레이 3단계",
+     "rows": [
+      {"label": "1단계 · 용건 말하기", "main": "I'd like to return this.", "example": "I'd like to return this jacket.", "note": "이 재킷을 반품하고 싶어요"},
+      {"label": "2단계 · 이유 설명하기", "main": "It's too ___ for me.", "example": "It's too small for me.", "note": "저한테 너무 작아요"},
+      {"label": "3단계 · 원하는 처리 고르기", "main": "Can I get a refund?", "example": "Can I exchange it for a bigger size?", "note": "환불 또는 더 큰 사이즈로 교환"}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "롤플레이는 이렇게 이어져요",
+     "turns": [
+      {"who": "student", "mood": "talk", "lines": ["Hi, I'd like to return this jacket.", "I bought it yesterday."], "ko": "이 재킷을 반품하고 싶어요. 어제 샀어요."},
+      {"who": "teacher", "lines": ["Sure. Is there anything wrong with it?"], "ko": "네. 무슨 문제가 있나요?"},
+      {"who": "student", "lines": ["It's too small for me.", "Can I get a refund? Here's my receipt."], "ko": "저한테 너무 작아요. 환불받을 수 있을까요? 영수증 여기 있어요."}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus", "palette": "sky",
+    "kicker": "많다고 말하고 싶을 때",
+    "title": ["much와 many 차이", "구분하는 3가지 기준"],
+    "face": "wink",
+    "words": [{"w": "much", "ko": "양이 많은", "icon": "much"}, {"w": "many", "ko": "개수가 많은", "icon": "many"}]
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "much와 many 한눈에 보기",
+     "headers": ["much (양)", "many (개수)"],
+     "rows": [
+      ["셀 수 없는 것", "셀 수 있는 것"],
+      ["water, time, money", "books, friends, days"],
+      ["How much time?", "How many books?"],
+      ["부정문·의문문에 자주", "긍정문에도 자연스러움"]
+     ],
+     "footnote": "긍정문에서 양이 많다고 할 때는 a lot of를 더 자주 써요."},
+    {"type": "cards", "file": "p2_body2.png", "title": "헷갈릴 때는 a lot of",
+     "rows": [
+      {"label": "셀 수 없는 것에도", "main": "a lot of + time", "example": "I have a lot of time today.", "note": "오늘 시간이 많아요"},
+      {"label": "셀 수 있는 것에도", "main": "a lot of + friends", "example": "She has a lot of friends.", "note": "그 사람은 친구가 많아요"}
+     ]}
+   ]
+  }
+ ]
+}
