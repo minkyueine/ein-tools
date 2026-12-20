@@ -1,0 +1,153 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "rentcar",
+    "palette": "cobalt",
+    "kicker": "여행지에서 차를 빌릴 때",
+    "title": [
+     "화상영어 롤플레이",
+     "렌터카 영어 3단계"
+    ],
+    "hook": "I have a reservation!"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "렌터카 빌리기 롤플레이 3단계",
+     "rows": [
+      {
+       "label": "1단계 · 예약 확인하기",
+       "main": "I have a reservation under ___.",
+       "example": "I have a reservation under Kim.",
+       "note": "예약한 이름을 말하고 면허증을 건네요"
+      },
+      {
+       "label": "2단계 · 보험과 옵션 묻기",
+       "main": "Does the price include ___?",
+       "example": "Does the price include insurance?",
+       "note": "요금에 무엇이 들어 있는지 확인해요"
+      },
+      {
+       "label": "3단계 · 반납 방법 확인하기",
+       "main": "Where should I ___?",
+       "example": "Where should I return the car?",
+       "note": "반납 장소·시간·연료를 물어봐요"
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "Hi, I have a reservation under Kim."
+       ],
+       "ko": "안녕하세요, Kim으로 예약했어요."
+      },
+      {
+       "who": "teacher",
+       "lines": [
+        "Sure. Would you like to add insurance?"
+       ],
+       "ko": "네. 보험을 추가하시겠어요?"
+      },
+      {
+       "who": "student",
+       "lines": [
+        "Does the price include insurance?",
+        "If not, I'd like to add it."
+       ],
+       "ko": "요금에 보험이 들어 있나요? 아니면 추가할게요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "thmirror",
+    "palette": "lilac",
+    "kicker": "think가 sink로 들린다면",
+    "title": [
+     "영어 th 발음 연습",
+     "거울 보고 3단계"
+    ],
+    "hook": "Tongue out a little!"
+   },
+   "body": [
+    {
+     "type": "note",
+     "file": "p2_body1.png",
+     "title": "거울 앞 th 발음 연습 3단계",
+     "steps": [
+      {
+       "label": "혀끝 자리 잡기 (거울로 확인)",
+       "big": false,
+       "lines": [
+        "혀끝을 윗니 아래에 가볍게 대요",
+        "거울에 혀끝이 살짝 보이면 좋아요"
+       ]
+      },
+      {
+       "label": "소리 두 가지 내 보기",
+       "lines": [
+        "[[th]]ink · [[th]]ank  → 바람만",
+        "[[th]]is · [[th]]at  → 목이 울려요"
+       ]
+      },
+      {
+       "label": "문장으로 이어 읽기",
+       "lines": [
+        "I [[th]]ink [[th]]is is [[th]]e one."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "file": "p2_body2.png",
+     "title": "th 소리는 두 가지예요",
+     "headers": [
+      "단어",
+      "th 소리"
+     ],
+     "rows": [
+      [
+       "think",
+       "바람만 나가요"
+      ],
+      [
+       "three",
+       "바람만 나가요"
+      ],
+      [
+       "bath",
+       "바람만 나가요"
+      ],
+      [
+       "this",
+       "목이 울려요"
+      ],
+      [
+       "mother",
+       "목이 울려요"
+      ]
+     ],
+     "footnote": "목에 손을 대고 떨림이 있는지 비교해 보세요. 말하는 사람과 속도에 따라 조금씩 달라요."
+    }
+   ]
+  }
+ ]
+}

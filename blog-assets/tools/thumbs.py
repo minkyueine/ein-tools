@@ -673,6 +673,57 @@ def scene_svg(name, p, t):
                 + dot + small + beat
                 + person(70, 230, 350, skin=SKIN[0], style='bun', hair='#5A2E12', shirt='#4FDDB0', face='talk', hand='chin')
                 + sparkles([(440, 130, 48), (1090, 520, 40)], '#fff'))
+    if name == 'rentcar':
+        # 렌터카 창구: RENT A CAR 간판, 옆에서 본 빨간 자동차, 열쇠 배지, 손 흔드는 학생
+        sign = ('<svg x="520" y="70" width="600" height="130" viewBox="0 0 600 130" overflow="visible"><g transform="rotate(-3 300 65)">'
+                '<rect x="10" y="12" width="580" height="110" rx="24" fill="#0A0A12"/>'
+                f'<rect x="0" y="0" width="580" height="110" rx="24" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                '<text x="290" y="76" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="62" fill="#16161D">RENT A CAR</text></g></svg>')
+        car = ('<svg x="450" y="262" width="620" height="330" viewBox="0 0 620 330" overflow="visible">'
+               '<ellipse cx="310" cy="304" rx="290" ry="16" fill="#0A0A12" opacity=".35"/>'
+               '<path d="M30 220 Q30 170 80 160 L170 150 L230 70 Q240 56 262 56 H420 Q444 56 458 74 L510 150 L560 162 Q596 170 596 210 V236 Q596 256 576 256 H50 Q30 256 30 236 Z" fill="#FF5B4F" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+               '<path d="M200 150 L246 84 H322 V150 Z" fill="#CFE9FF" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/>'
+               '<path d="M342 84 H414 L462 150 H342 Z" fill="#CFE9FF" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/>'
+               '<path d="M332 150 V250" stroke="#16161D" stroke-width="5"/><path d="M352 178 H386" stroke="#16161D" stroke-width="8" stroke-linecap="round"/>'
+               '<rect x="566" y="186" width="28" height="24" rx="8" fill="#FFE04A" stroke="#16161D" stroke-width="5"/>'
+               '<rect x="30" y="190" width="18" height="24" rx="6" fill="#fff" stroke="#16161D" stroke-width="5"/>'
+               '<path d="M36 232 H590" stroke="#B8231A" stroke-width="8" stroke-linecap="round"/>'
+               + ''.join(f'<circle cx="{cx}" cy="256" r="48" fill="#16161D"/><circle cx="{cx}" cy="256" r="21" fill="#D9DCE6"/><circle cx="{cx}" cy="256" r="7" fill="#16161D"/>' for cx in (150, 470))
+               + '</svg>')
+        key = ('<svg x="1020" y="212" width="150" height="150" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(10 50 50)">'
+               '<circle cx="55" cy="55" r="44" fill="#16161D"/><circle cx="50" cy="50" r="44" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+               '<circle cx="34" cy="50" r="13" fill="#FFE04A" stroke="#16161D" stroke-width="8"/>'
+               '<path d="M47 50 H80 M68 50 V63 M80 50 V61" fill="none" stroke="#16161D" stroke-width="8" stroke-linecap="round"/></g></svg>')
+        return (sign + car + key
+                + person(70, 230, 350, skin=SKIN[1], style='curly', hair='#2A1A10', shirt='#FF9A3D', face='smile', hand='wave')
+                + sparkles([(440, 190, 46), (60, 150, 36)], '#fff'))
+    if name == 'thmirror':
+        # th 발음: 탁상 거울에 비친 입 모양(윗니 아래로 살짝 나온 혀끝), th 블록과 think·this 꼬리표, 놀란 표정의 학생
+        mirror = ('<svg x="450" y="96" width="440" height="520" viewBox="0 0 440 520" overflow="visible">'
+                  '<rect x="204" y="400" width="40" height="76" fill="#16161D"/>'
+                  '<rect x="128" y="470" width="200" height="38" rx="19" fill="#0A0A12"/>'
+                  f'<rect x="120" y="462" width="200" height="38" rx="19" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                  '<circle cx="232" cy="222" r="206" fill="#0A0A12"/>'
+                  f'<circle cx="220" cy="210" r="206" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                  '<circle cx="220" cy="210" r="172" fill="#FFE3D0" stroke="#16161D" stroke-width="6"/>'
+                  '<path d="M88 212 Q150 146 220 170 Q290 146 352 212 Q292 306 220 306 Q148 306 88 212 Z" fill="#E2574C" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                  '<path d="M122 212 Q220 188 318 212 Q280 274 220 274 Q160 274 122 212 Z" fill="#5A1A1A"/>'
+                  '<ellipse cx="220" cy="246" rx="60" ry="27" fill="#FF8FA3" stroke="#16161D" stroke-width="5"/>'
+                  '<path d="M140 208 Q220 192 300 208 L296 234 Q220 222 144 234 Z" fill="#fff" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>'
+                  '<path d="M180 202 V227 M220 199 V224 M260 202 V227" stroke="#C9CED8" stroke-width="3"/>'
+                  '<path d="M96 120 Q130 74 186 58" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".9"/></svg>')
+        def blk(x, y, s, txt, fill, fs):
+            return (f'<rect x="{x+12}" y="{y+14}" width="{s}" height="{s}" rx="{s*0.18:.0f}" fill="#0A0A12"/>'
+                    f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{s*0.18:.0f}" fill="{fill}" stroke="#16161D" stroke-width="6"/>'
+                    f'<text x="{x+s/2}" y="{y+s/2+fs*0.3:.0f}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="{fs}" fill="#16161D">{txt}</text>')
+        def tag(x, y, w, txt, fill, rot):
+            return (f'<g transform="rotate({rot} {x+w/2} {y+40})"><rect x="{x+7}" y="{y+9}" width="{w}" height="80" rx="40" fill="#0A0A12"/>'
+                    f'<rect x="{x}" y="{y}" width="{w}" height="80" rx="40" fill="{fill}" stroke="#16161D" stroke-width="6"/>'
+                    f'<text x="{x+w/2}" y="{y+56}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="48" fill="#16161D">{txt}</text></g>')
+        return (mirror + blk(940, 90, 200, 'th', '#fff', 124)
+                + tag(930, 350, 220, 'think', '#5EC3FF', -5) + tag(960, 460, 180, 'this', '#FF8DB8', 4)
+                + person(50, 240, 340, skin=SKIN[0], style='bob', hair='#16110C', shirt='#FF5B4F', face='wow', glasses=True)
+                + sparkles([(410, 130, 48), (900, 300, 36)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
