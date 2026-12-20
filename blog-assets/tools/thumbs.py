@@ -724,6 +724,53 @@ def scene_svg(name, p, t):
                 + tag(930, 350, 220, 'think', '#5EC3FF', -5) + tag(960, 460, 180, 'this', '#FF8DB8', 4)
                 + person(50, 240, 340, skin=SKIN[0], style='bob', hair='#16110C', shirt='#FF5B4F', face='wow', glasses=True)
                 + sparkles([(410, 130, 48), (900, 300, 36)], '#fff'))
+    if name == 'cinema':
+        # 영화관 매표소: TICKETS 간판, 큰 영화표와 팝콘 통, 좌석 번호 꼬리표, 웃는 학생
+        sign = ('<svg x="520" y="64" width="520" height="124" viewBox="0 0 520 124" overflow="visible"><g transform="rotate(-3 260 62)">'
+                '<rect x="10" y="12" width="500" height="104" rx="24" fill="#0A0A12"/>'
+                '<rect x="0" y="0" width="500" height="104" rx="24" fill="#FFE04A" stroke="#16161D" stroke-width="6"/>'
+                + ''.join(f'<circle cx="{30+i*40}" cy="14" r="6" fill="#FF5B4F"/><circle cx="{30+i*40}" cy="90" r="6" fill="#FF5B4F"/>' for i in range(12)) +
+                '<text x="250" y="72" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="58" fill="#16161D">TICKETS</text></g></svg>')
+        ticket = ('<svg x="440" y="250" width="440" height="230" viewBox="0 0 440 230" overflow="visible"><g transform="rotate(-6 220 115)">'
+                  '<path d="M12 14 H432 V84 a30 30 0 0 0 0 60 V222 H12 V144 a30 30 0 0 0 0 -60 Z" fill="#0A0A12"/>'
+                  '<path d="M0 0 H420 V70 a30 30 0 0 0 0 60 V208 H0 V130 a30 30 0 0 0 0 -60 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                  '<path d="M300 14 V194" stroke="#16161D" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>'
+                  '<text x="50" y="72" font-family="Pretendard" font-weight="900" font-size="46" fill="#16161D">MOVIE</text>'
+                  '<text x="50" y="124" font-family="Pretendard" font-weight="800" font-size="34" fill="#8A8A96">7:30 PM</text>'
+                  '<path d="M50 158 H240" stroke="#B9C2D0" stroke-width="10" stroke-linecap="round"/>'
+                  '<text x="352" y="96" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="26" fill="#8A8A96">SEAT</text>'
+                  '<text x="352" y="150" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="54" fill="#FF5B4F">F7</text></g></svg>')
+        popcorn = ('<svg x="880" y="230" width="270" height="440" viewBox="0 0 270 440" overflow="visible">'
+                   + ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFF3C4" stroke="#16161D" stroke-width="6"/>' for cx, cy, r in
+                             [(60,120,40),(120,84,46),(188,100,42),(224,140,34),(92,150,36),(156,146,40),(140,40,26),(40,60,22)]) +
+                   '<path d="M34 164 H250 L222 440 H56 Z" fill="#0A0A12" transform="translate(10 10)"/>'
+                   '<path d="M24 164 H240 L212 430 H46 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                   '<path d="M67 164 L80 430 H113 L110 164 Z M153 164 L150 430 H183 L196 164 Z" fill="#FF5B4F"/>'
+                   '<path d="M24 164 H240 L212 430 H46 Z" fill="none" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></svg>')
+        return (sign + ticket + popcorn
+                + person(70, 240, 350, skin=SKIN[0], style='spiky', hair='#5A2E12', shirt='#2D5BFF', face='wink')
+                + sparkles([(430, 180, 46), (1090, 120, 40), (700, 560, 36)], '#fff'))
+    if name == 'copying':
+        # 영어 필사: 펼친 책(왼쪽 원문에 형광펜)과 오른쪽 손글씨 줄, 큰 연필, 집중한 학생
+        book = ('<svg x="400" y="110" width="700" height="520" viewBox="0 0 700 520" overflow="visible">'
+                '<path d="M18 46 Q190 4 362 50 Q534 4 706 46 V500 Q534 458 362 504 Q190 458 18 500 Z" fill="#0A0A12"/>'
+                '<path d="M0 30 Q175 -12 350 34 Q525 -12 700 30 V484 Q525 442 350 488 Q175 442 0 484 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                '<path d="M350 34 V488" stroke="#16161D" stroke-width="6"/>'
+                f'<rect x="44" y="92" width="250" height="52" rx="8" fill="{acc}" opacity=".9" transform="rotate(-3 170 118)"/>'
+                '<text x="52" y="132" font-family="Pretendard" font-weight="900" font-size="38" fill="#16161D" transform="rotate(-3 170 118)">Take your time.</text>'
+                '<path d="M52 200 H300 M52 250 H260 M52 300 H300 M52 350 H220 M52 400 H290" stroke="#C9CED8" stroke-width="10" stroke-linecap="round" transform="rotate(-3 170 300)"/>'
+                '<path d="M400 150 H652 M400 232 H652 M400 314 H652 M400 396 H652" stroke="#D9E4F2" stroke-width="4" transform="rotate(3 526 270)"/>'
+                '<text x="402" y="136" font-family="Jua, Pretendard" font-weight="800" font-size="36" fill="#2D5BFF" transform="rotate(3 526 270)">Take your time.</text>'
+                '<text x="402" y="218" font-family="Jua, Pretendard" font-weight="800" font-size="36" fill="#2D5BFF" transform="rotate(3 526 270)">Take your</text>'
+                '</svg>')
+        pencil = ('<svg x="900" y="300" width="250" height="250" viewBox="0 0 100 100" overflow="visible">'
+                  '<path d="M24 84 L74 34 L88 48 L38 98 L18 102Z" fill="#0A0A12" transform="translate(4 4)"/>'
+                  '<path d="M20 80 L70 30 L84 44 L34 94 L14 98Z" fill="#FFE04A" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>'
+                  '<path d="M70 30 L80 20 Q88 16 92 24 Q96 30 90 36 L84 44 Z" fill="#FF8DB8" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>'
+                  '<path d="M20 80 L34 94 L14 98 Z" fill="#FFDCC2" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/><path d="M17 92 L22 96 L14 98Z" fill="#16161D"/></svg>')
+        return (book + pencil
+                + person(50, 250, 340, skin=SKIN[3], style='long', hair='#16110C', shirt='#FFD27A', face='think')
+                + sparkles([(380, 110, 46), (1110, 150, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
