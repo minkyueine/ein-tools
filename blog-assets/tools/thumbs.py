@@ -165,6 +165,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'funny': f'<circle cx="50" cy="50" r="44" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M24 40 L38 46 L24 52 M76 40 L62 46 L76 52" fill="none" stroke="#16161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 60 Q50 92 72 60Z" fill="#16161D"/><path d="M38 72 Q50 82 62 72Z" fill="#FF8A8A"/>',
         'much':  f'<path d="M22 14 H78 L70 92 H30 Z" fill="{bg}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/><path d="M26 44 q12 -8 24 0 q12 8 24 0 L69 89 H31 Z" fill="{col}"/><path d="M22 14 H78 L70 92 H30 Z" fill="none" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>',
         'many':  ''.join(f'<circle cx="{cx}" cy="{cy}" r="17" fill="{col}" stroke="#16161D" stroke-width="5"/><path d="M{cx} {cy-17} q2 -9 9 -11" fill="none" stroke="#16161D" stroke-width="4" stroke-linecap="round"/>' for cx, cy in [(26,34),(64,30),(44,62),(80,64),(20,84)]),
+        'come':  f'<circle cx="24" cy="26" r="15" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M6 92 C6 58 42 58 42 92Z" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/><path d="M96 50 H58 M74 32 L56 50 L74 68" fill="none" stroke="#16161D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',
+        'go':    f'<path d="M58 96 V14 M58 16 H94 L84 32 L94 48 H58" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 70 H36 M22 54 L38 70 L22 86" fill="none" stroke="#16161D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -724,6 +726,29 @@ def scene_svg(name, p, t):
                 + tag(930, 350, 220, 'think', '#5EC3FF', -5) + tag(960, 460, 180, 'this', '#FF8DB8', 4)
                 + person(50, 240, 340, skin=SKIN[0], style='bob', hair='#16110C', shirt='#FF5B4F', face='wow', glasses=True)
                 + sparkles([(410, 130, 48), (900, 300, 36)], '#fff'))
+    if name == 'experience':
+        # 경험 말하기: "Have you ever…?" 말풍선, 여행 사진 두 장(산·바다)과 체크 도장, 놀란 학생
+        def photo(x, y, rot, inner, cap):
+            return (f'<svg x="{x}" y="{y}" width="300" height="340" viewBox="0 0 300 340" overflow="visible"><g transform="rotate({rot} 150 170)">'
+                    '<rect x="12" y="14" width="290" height="330" rx="14" fill="#0A0A12"/>'
+                    '<rect x="0" y="0" width="290" height="330" rx="14" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                    f'<g transform="translate(22 22)">{inner}<rect x="0" y="0" width="246" height="210" fill="none" stroke="#16161D" stroke-width="5"/></g>'
+                    f'<text x="145" y="292" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="38" fill="#16161D">{cap}</text></g></svg>')
+        mountain = ('<rect x="0" y="0" width="246" height="210" fill="#BFE6FF"/><circle cx="196" cy="50" r="26" fill="#FFE04A" stroke="#16161D" stroke-width="5"/>'
+                    '<path d="M0 210 L84 70 L150 210Z" fill="#1E8C5E" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/>'
+                    '<path d="M100 210 L176 104 L246 210Z" fill="#2B9C6C" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/>'
+                    '<path d="M66 100 L84 70 L102 104 L90 96 L82 108 L74 96Z" fill="#fff" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>')
+        sea = ('<rect x="0" y="0" width="246" height="210" fill="#FFD9D2"/><circle cx="123" cy="112" r="46" fill="#FF5B4F" stroke="#16161D" stroke-width="5"/>'
+               '<rect x="0" y="118" width="246" height="92" fill="#2D5BFF"/><path d="M0 118 H246" stroke="#16161D" stroke-width="5"/>'
+               '<path d="M20 150 q14 -12 28 0 q14 12 28 0 M130 176 q14 -12 28 0 q14 12 28 0 M160 142 q12 -10 24 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+        stamp = ('<svg x="1020" y="190" width="150" height="150" viewBox="0 0 100 100" overflow="visible"><g transform="rotate(10 50 50)">'
+                 '<circle cx="55" cy="55" r="44" fill="#0A0A12"/>'
+                 f'<circle cx="50" cy="50" r="44" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                 '<path d="M28 52 L44 68 L74 34" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+        return (photo(520, 250, -7, mountain, 'Jeju, 2024') + photo(850, 210, 6, sea, 'Busan') + stamp
+                + bubble(470, 70, 600, 120, 'Have you ever…?', '#fff', 'left', 58, rot=-2)
+                + person(70, 250, 350, skin=SKIN[2], style='curly', hair='#2A1A10', shirt='#fff', face='wow')
+                + sparkles([(1110, 90, 40), (440, 560, 38), (800, 570, 36)], '#fff'))
     if name == 'cinema':
         # 영화관 매표소: TICKETS 간판, 큰 영화표와 팝콘 통, 좌석 번호 꼬리표, 웃는 학생
         sign = ('<svg x="520" y="64" width="520" height="124" viewBox="0 0 520 124" overflow="visible"><g transform="rotate(-3 260 62)">'

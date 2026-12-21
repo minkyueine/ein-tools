@@ -1,0 +1,55 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene", "scene": "experience", "palette": "tangerine",
+    "kicker": "해 본 적 있냐는 질문에",
+    "title": ["화상영어 경험 말하기", "Have you ever 답 3단계"],
+    "hook": "Yes, I have!"
+   },
+   "body": [
+    {"type": "cards", "file": "p1_body1.png", "title": "Have you ever…?에 답하는 3단계",
+     "rows": [
+      {"label": "1단계 · 있다, 없다 먼저", "main": "Yes, I have. / No, I haven't.", "example": "Yes, I have. I've been there once.", "note": "네, 있어요. 한 번 가 봤어요"},
+      {"label": "2단계 · 언제, 어디서는 과거형", "main": "I went there ___.", "example": "I went there two years ago with my family.", "note": "2년 전에 가족과 갔어요"},
+      {"label": "3단계 · 느낌 한 줄과 되묻기", "main": "It was ___. Have you?", "example": "It was beautiful. Have you been there?", "note": "아름다웠어요. 선생님은 가 보셨어요?"}
+     ]},
+    {"type": "dialogue", "file": "p1_body2.png", "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {"who": "teacher", "lines": ["Have you ever been to Jeju?"], "ko": "제주도에 가 본 적 있어요?"},
+      {"who": "student", "mood": "smile", "lines": ["Yes, I have.", "I went there two years ago."], "ko": "네, 있어요. 2년 전에 갔어요."},
+      {"who": "student", "mood": "talk", "lines": ["It was beautiful.", "Have you been there?"], "ko": "아름다웠어요. 선생님은 가 보셨어요?"}
+     ]}
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus", "palette": "lemon",
+    "kicker": "“지금 가요”를 영어로 하면",
+    "title": ["come과 go 차이", "구분하는 3가지 기준"],
+    "face": "think",
+    "words": [{"w": "come", "ko": "듣는 사람 쪽으로", "icon": "come"}, {"w": "go", "ko": "다른 곳으로", "icon": "go"}]
+   },
+   "body": [
+    {"type": "table", "file": "p2_body1.png", "title": "come과 go 한눈에 보기",
+     "headers": ["come", "go"],
+     "rows": [
+      ["나나 상대가 있는 쪽으로", "둘 다 없는 다른 곳으로"],
+      ["Can you come here?", "Let's go there."],
+      ["I'm coming!", "I'm going to the gym."],
+      ["come to my party", "go to a party"]
+     ],
+     "footnote": "우리말 ‘가다·오다’가 아니라 움직임이 향하는 곳을 기준으로 골라요."},
+    {"type": "cards", "file": "p2_body2.png", "title": "“지금 가요”는 상황마다 달라요",
+     "rows": [
+      {"label": "부르는 사람에게 갈 때", "main": "I'm coming!", "example": "Dinner's ready! — I'm coming!", "note": "상대가 있는 쪽으로 가니까 come"},
+      {"label": "다른 곳으로 떠날 때", "main": "I'm going now.", "example": "I'm going to the gym now.", "note": "둘 다 없는 곳으로 가니까 go"}
+     ]}
+   ]
+  }
+ ]
+}
