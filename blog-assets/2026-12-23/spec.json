@@ -1,0 +1,147 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "plans",
+    "palette": "mint",
+    "kicker": "주말에 뭐 하냐는 질문에",
+    "title": [
+     "화상영어 계획 말하기",
+     "할 일 답하는 3단계"
+    ],
+    "hook": "I'm going to…"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "계획을 묻는 질문에 답하는 3단계",
+     "rows": [
+      {
+       "label": "1단계 · 정해진 일은 be going to",
+       "main": "I'm going to ___.",
+       "example": "I'm going to go hiking this Saturday.",
+       "note": "이번 토요일에 등산 갈 거예요"
+      },
+      {
+       "label": "2단계 · 누구와, 왜를 한 줄",
+       "main": "with ___ / because ___",
+       "example": "I'm going with my sister because she loves mountains.",
+       "note": "언니가 산을 좋아해서 같이 가요"
+      },
+      {
+       "label": "3단계 · 미정이면 might, 그리고 되묻기",
+       "main": "I might ___. How about you?",
+       "example": "I might see a movie on Sunday. How about you?",
+       "note": "일요일엔 영화 볼지도 몰라요. 선생님은요?"
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "Do you have any plans",
+        "for the weekend?"
+       ],
+       "ko": "주말에 계획 있어요?"
+      },
+      {
+       "who": "student",
+       "mood": "talk",
+       "lines": [
+        "I'm going to go hiking",
+        "with my sister."
+       ],
+       "ko": "언니랑 등산 갈 거예요."
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "I might see a movie, too.",
+        "How about you?"
+       ],
+       "ko": "영화도 볼지 몰라요. 선생님은요?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "wrongnote",
+    "palette": "night",
+    "kicker": "같은 실수를 또 할 때",
+    "title": [
+     "영어 오답 노트 쓰는 법",
+     "틀린 문장 정리 3단계"
+    ],
+    "hook": "Oh, it's “went”!"
+   },
+   "body": [
+    {
+     "type": "note",
+     "file": "p2_body1.png",
+     "title": "오답 노트 한 칸은 이렇게 써요",
+     "steps": [
+      {
+       "label": "틀린 문장",
+       "lines": [
+        "I goed to Busan last week."
+       ]
+      },
+      {
+       "label": "고친 문장과 이유",
+       "lines": [
+        "I [[went]] to Busan last week.",
+        "go의 과거형은 went"
+       ]
+      },
+      {
+       "label": "내 이야기로 새 문장",
+       "lines": [
+        "I [[went]] to a cafe yesterday."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "file": "p2_body2.png",
+     "title": "틀린 문장 정리 3단계",
+     "rows": [
+      {
+       "label": "1단계 · 틀린 문장 그대로 적기",
+       "main": "I goed to Busan last week.",
+       "example": "수업 직후, 하루 3개까지만",
+       "note": "내가 말한 그대로 적어야 다시 알아봐요"
+      },
+      {
+       "label": "2단계 · 고친 문장과 이유 한 줄",
+       "main": "I went to Busan last week.",
+       "example": "이유: go의 과거형은 went",
+       "note": "이유는 내 말로 짧게"
+      },
+      {
+       "label": "3단계 · 내 이야기로 새 문장",
+       "main": "I went to a cafe yesterday.",
+       "example": "소리 내어 세 번 읽기",
+       "note": "다음 수업에서 한 번 써 보기"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

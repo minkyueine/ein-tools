@@ -796,6 +796,57 @@ def scene_svg(name, p, t):
         return (book + pencil
                 + person(50, 250, 340, skin=SKIN[3], style='long', hair='#16110C', shirt='#FFD27A', face='think')
                 + sparkles([(380, 110, 46), (1110, 150, 40)], '#fff'))
+    if name == 'plans':
+        # 계획 말하기: "Any plans?" 말풍선, MY PLANS 플래너(요일 꼬리표와 할 일 세 줄), 종이비행기, 웃는 학생
+        def row(y, tag, tagcol, text, w):
+            return (f'<rect x="40" y="{y}" width="120" height="62" rx="16" fill="{tagcol}" stroke="#16161D" stroke-width="5"/>'
+                    f'<text x="100" y="{y+44}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="34" fill="#16161D">{tag}</text>'
+                    f'<text x="184" y="{y+45}" font-family="Jua, Pretendard" font-weight="800" font-size="42" fill="#16161D">{text}</text>'
+                    f'<path d="M184 {y+62} H{184+w}" stroke="#D9E4F2" stroke-width="4"/>')
+        planner = ('<svg x="500" y="200" width="560" height="430" viewBox="0 0 560 430" overflow="visible"><g transform="rotate(3 280 215)">'
+                   '<rect x="14" y="16" width="540" height="410" rx="26" fill="#0A0A12"/>'
+                   '<rect x="0" y="0" width="540" height="410" rx="26" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                   f'<path d="M0 96 V26 a26 26 0 0 1 26 -26 H514 a26 26 0 0 1 26 26 V96Z" fill="{acc}" stroke="#16161D" stroke-width="6"/>'
+                   f'<text x="40" y="66" font-family="Pretendard" font-weight="900" font-size="46" fill="{"#fff" if acc in ("#1F2B7A","#2A2A80","#2D2DA8") else "#16161D"}">MY PLANS</text>'
+                   + ''.join(f'<circle cx="{410+i*42}" cy="48" r="12" fill="#fff" stroke="#16161D" stroke-width="5"/>' for i in range(3))
+                   + row(126, 'SAT', '#FFE04A', 'go hiking', 300) + row(216, 'SUN', '#FF8DB8', 'meet a friend', 300)
+                   + row(306, 'MON', '#BFE6FF', 'start yoga?', 300) + '</g></svg>')
+        plane = ('<svg x="990" y="90" width="170" height="150" viewBox="0 0 170 150" overflow="visible">'
+                 '<path d="M10 150 q30 -40 70 -50" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>'
+                 '<path d="M170 0 L60 46 L98 66 L104 110 L124 74 Z" fill="#0A0A12" transform="translate(6 8)"/>'
+                 '<path d="M170 0 L60 46 L98 66 L104 110 L124 74 Z" fill="#fff" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/>'
+                 '<path d="M170 0 L98 66" stroke="#16161D" stroke-width="5"/></svg>')
+        return (planner + plane
+                + bubble(430, 64, 520, 116, 'Any plans?', '#fff', 'left', 60, rot=-3)
+                + person(60, 250, 350, skin=SKIN[1], style='bun', hair='#5A2E12', shirt='#FF5B4F', face='smile', glasses=True)
+                + sparkles([(1100, 420, 40), (440, 560, 38)], '#fff'))
+    if name == 'wrongnote':
+        # 오답 노트: 틀린 문장에 빨간 줄, 아래에 고친 문장과 형광펜, 빨간 펜, 깨달은 표정의 학생
+        note = ('<svg x="430" y="96" width="640" height="530" viewBox="0 0 640 530" overflow="visible"><g transform="rotate(-3 320 265)">'
+                '<rect x="14" y="16" width="620" height="510" rx="24" fill="#0A0A12"/>'
+                '<rect x="0" y="0" width="620" height="510" rx="24" fill="#fff" stroke="#16161D" stroke-width="6"/>'
+                + ''.join(f'<circle cx="{60+i*100}" cy="18" r="12" fill="#16161D"/>' for i in range(6)) +
+                '<path d="M44 40 V480" stroke="#FF9AA2" stroke-width="4"/>'
+                '<path d="M70 190 H580 M70 320 H580 M70 440 H580" stroke="#D9E4F2" stroke-width="4"/>'
+                '<circle cx="104" cy="136" r="30" fill="#FF5B4F" stroke="#16161D" stroke-width="5"/>'
+                '<path d="M90 122 L118 150 M118 122 L90 150" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'
+                '<text x="152" y="156" font-family="Jua, Pretendard" font-weight="800" font-size="52" fill="#8A8A96">I goed there.</text>'
+                '<path d="M196 142 q60 -14 118 0" fill="none" stroke="#FF5B4F" stroke-width="8" stroke-linecap="round"/>'
+                f'<rect x="196" y="236" width="150" height="62" rx="8" fill="{acc}" opacity=".9"/>'
+                '<circle cx="104" cy="266" r="30" fill="#2BC46B" stroke="#16161D" stroke-width="5"/>'
+                '<path d="M88 266 L100 280 L122 252" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+                '<text x="152" y="286" font-family="Jua, Pretendard" font-weight="800" font-size="52" fill="#16161D">I went there.</text>'
+                '<text x="80" y="404" font-family="Pretendard" font-weight="800" font-size="36" fill="#2D5BFF">go → went (과거형)</text>'
+                '</g></svg>')
+        pen = ('<svg x="930" y="330" width="230" height="230" viewBox="0 0 100 100" overflow="visible">'
+               '<path d="M24 84 L74 34 L88 48 L38 98 L18 102Z" fill="#0A0A12" transform="translate(4 4)"/>'
+               '<path d="M20 80 L70 30 L84 44 L34 94 L14 98Z" fill="#FF5B4F" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>'
+               '<path d="M70 30 L80 20 Q88 16 92 24 Q96 30 90 36 L84 44 Z" fill="#fff" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/>'
+               '<path d="M20 80 L34 94 L14 98 Z" fill="#fff" stroke="#16161D" stroke-width="4" stroke-linejoin="round"/><path d="M17 92 L22 96 L14 98Z" fill="#FF5B4F"/></svg>')
+        return (note + pen
+                + person(50, 260, 340, skin=SKIN[0], style='short', hair='#16110C', shirt='#4FDDB0', face='wow')
+                + icon('bulb', 330, 150, 110, '#FFE04A')
+                + sparkles([(1110, 110, 44), (400, 90, 40)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃
