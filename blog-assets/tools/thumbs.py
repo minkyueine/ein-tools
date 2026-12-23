@@ -167,6 +167,8 @@ def icon(name, x, y, s, col, bg='#fff'):
         'many':  ''.join(f'<circle cx="{cx}" cy="{cy}" r="17" fill="{col}" stroke="#16161D" stroke-width="5"/><path d="M{cx} {cy-17} q2 -9 9 -11" fill="none" stroke="#16161D" stroke-width="4" stroke-linecap="round"/>' for cx, cy in [(26,34),(64,30),(44,62),(80,64),(20,84)]),
         'come':  f'<circle cx="24" cy="26" r="15" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M6 92 C6 58 42 58 42 92Z" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/><path d="M96 50 H58 M74 32 L56 50 L74 68" fill="none" stroke="#16161D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',
         'go':    f'<path d="M58 96 V14 M58 16 H94 L84 32 L94 48 H58" fill="{col}" stroke="#16161D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 70 H36 M22 54 L38 70 L22 86" fill="none" stroke="#16161D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>',
+        'by':    f'<path d="M80 8 V94" stroke="#16161D" stroke-width="9" stroke-linecap="round"/><path d="M80 10 H52 L60 22 L52 34 H80" fill="#FF5B4F" stroke="#16161D" stroke-width="5" stroke-linejoin="round"/><circle cx="36" cy="64" r="26" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M24 64 L33 74 L49 54" fill="none" stroke="#16161D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+        'until': f'<path d="M86 14 V90" stroke="#16161D" stroke-width="9" stroke-linecap="round"/><rect x="8" y="36" width="72" height="32" rx="12" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M22 52 H60 M50 42 L62 52 L50 62" fill="none" stroke="#16161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
         'bulb':  f'<path d="M50 8 C24 8 14 32 22 50 C28 62 36 66 36 78 H64 C64 66 72 62 78 50 C86 32 76 8 50 8Z" fill="{col}" stroke="#16161D" stroke-width="6"/><path d="M38 88 H62" stroke="#16161D" stroke-width="7" stroke-linecap="round"/>',
     }[name]
     return f'<svg x="{x}" y="{y}" width="{s}" height="{s}" viewBox="0 0 100 100">{body}</svg>'
@@ -847,6 +849,26 @@ def scene_svg(name, p, t):
                 + person(50, 260, 340, skin=SKIN[0], style='short', hair='#16110C', shirt='#4FDDB0', face='wow')
                 + icon('bulb', 330, 150, 110, '#FFE04A')
                 + sparkles([(1110, 110, 44), (400, 90, 40)], '#fff'))
+    if name == 'routine':
+        # 하루 일과 말하기: 아침·낮·밤 시계 세 개가 점선으로 이어지고 아래에 할 일 꼬리표, 해와 달, 말하는 학생
+        def stop(x, y, h, m, tag, tagcol, text):
+            return (clock(x, y, 170, h, m)
+                    + f'<rect x="{x-14}" y="{y+190}" width="198" height="64" rx="18" fill="#0A0A12" transform="translate(6 7)"/>'
+                    f'<rect x="{x-14}" y="{y+190}" width="198" height="64" rx="18" fill="{tagcol}" stroke="#16161D" stroke-width="5"/>'
+                    f'<text x="{x+85}" y="{y+235}" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="36" fill="#16161D">{tag}</text>'
+                    f'<text x="{x+85}" y="{y+304}" text-anchor="middle" font-family="Jua, Pretendard" font-weight="800" font-size="40" fill="#fff">{text}</text>')
+        path = '<path d="M560 270 q60 -50 110 20 M790 330 q60 -60 110 -20" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round"/>'
+        sun = ('<svg x="440" y="60" width="120" height="120" viewBox="0 0 100 100">'
+               + ''.join(f'<path d="M50 4 V16" stroke="#16161D" stroke-width="6" stroke-linecap="round" transform="rotate({a} 50 50)"/>' for a in range(0, 360, 45))
+               + '<circle cx="50" cy="50" r="24" fill="#FFE04A" stroke="#16161D" stroke-width="6"/></svg>')
+        moon = ('<svg x="1050" y="70" width="110" height="110" viewBox="0 0 100 100">'
+                '<path d="M66 10 A42 42 0 1 0 90 66 A34 34 0 0 1 66 10Z" fill="#FFF3B0" stroke="#16161D" stroke-width="6" stroke-linejoin="round"/></svg>')
+        return (path + stop(420, 200, 7, 0, '7 AM', '#FFE04A', 'get up')
+                + stop(660, 250, 12, 30, '12:30', '#fff', 'have lunch')
+                + stop(900, 200, 10, 0, '10 PM', '#C6B6FF', 'read')
+                + sun + moon
+                + person(40, 250, 350, skin=SKIN[2], style='curly', hair='#2A1A10', shirt='#FFE04A', face='talk', hand='wave')
+                + sparkles([(360, 130, 44), (1120, 560, 36)], '#fff'))
     raise SystemExit('알 수 없는 scene: ' + name)
 
 # ---------------------------------------------------------------- 레이아웃

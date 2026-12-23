@@ -1,0 +1,154 @@
+{
+ "posts": [
+  {
+   "prefix": "p1",
+   "category": "knowhow",
+   "thumbnail": {
+    "layout": "scene",
+    "scene": "routine",
+    "palette": "tomato",
+    "kicker": "평소 하루를 물어볼 때",
+    "title": [
+     "화상영어 하루 일과 말하기",
+     "순서대로 답하는 3단계"
+    ],
+    "hook": "I usually…"
+   },
+   "body": [
+    {
+     "type": "cards",
+     "file": "p1_body1.png",
+     "title": "하루 일과를 순서대로 답하는 3단계",
+     "rows": [
+      {
+       "label": "1단계 · 시간으로 시작하기",
+       "main": "I usually ___ at ___.",
+       "example": "I usually get up at seven.",
+       "note": "저는 보통 7시에 일어나요"
+      },
+      {
+       "label": "2단계 · 순서 말로 잇기",
+       "main": "After that, ___. / Then ___.",
+       "example": "After that, I take the subway to work.",
+       "note": "그다음에 지하철을 타고 출근해요"
+      },
+      {
+       "label": "3단계 · 빈도 한마디 더하기",
+       "main": "I sometimes ___, but I often ___.",
+       "example": "I sometimes cook, but I often order food.",
+       "note": "가끔 요리하지만 자주 시켜 먹어요"
+      }
+     ]
+    },
+    {
+     "type": "dialogue",
+     "file": "p1_body2.png",
+     "title": "수업에서는 이렇게 이어져요",
+     "turns": [
+      {
+       "who": "teacher",
+       "lines": [
+        "What do you usually do",
+        "on weekdays?"
+       ],
+       "ko": "평일에는 보통 뭐 해요?"
+      },
+      {
+       "who": "student",
+       "mood": "talk",
+       "lines": [
+        "I usually get up at seven.",
+        "After that, I go to work."
+       ],
+       "ko": "보통 7시에 일어나요. 그다음에 출근해요."
+      },
+      {
+       "who": "student",
+       "mood": "smile",
+       "lines": [
+        "After work, I sometimes",
+        "go to the gym."
+       ],
+       "ko": "퇴근하고 가끔 헬스장에 가요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "prefix": "p2",
+   "category": "tip",
+   "thumbnail": {
+    "layout": "versus",
+    "palette": "sky",
+    "kicker": "금요일까지는 by? until?",
+    "title": [
+     "by와 until 차이",
+     "구분하는 3가지 기준"
+    ],
+    "face": "wink",
+    "words": [
+     {
+      "w": "by",
+      "ko": "그 전에 끝내기",
+      "icon": "by"
+     },
+     {
+      "w": "until",
+      "ko": "그때까지 계속",
+      "icon": "until"
+     }
+    ]
+   },
+   "body": [
+    {
+     "type": "table",
+     "file": "p2_body1.png",
+     "title": "by와 until 한눈에 보기",
+     "headers": [
+      "by",
+      "until"
+     ],
+     "rows": [
+      [
+       "그 시점 전에 끝내요",
+       "그 시점까지 이어져요"
+      ],
+      [
+       "finish, send, arrive",
+       "stay, wait, work"
+      ],
+      [
+       "Finish it by Friday.",
+       "I'll stay until Friday."
+      ],
+      [
+       "I'll be back by six.",
+       "I'll be out until six."
+      ]
+     ],
+     "footnote": "우리말로는 둘 다 ‘~까지’예요. 끝내는 일인지, 이어지는 일인지로 골라요."
+    },
+    {
+     "type": "cards",
+     "file": "p2_body2.png",
+     "title": "“6시까지”는 상황마다 달라요",
+     "rows": [
+      {
+       "label": "6시 전에 끝낼 때",
+       "main": "I'll finish it by six.",
+       "example": "I have to send this email by six.",
+       "note": "마감이 6시니까 by"
+      },
+      {
+       "label": "6시까지 계속할 때",
+       "main": "I'll work until six.",
+       "example": "I'll wait here until six.",
+       "note": "6시까지 이어지니까 until"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
